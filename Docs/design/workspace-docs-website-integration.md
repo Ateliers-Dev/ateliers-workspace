@@ -50,3 +50,9 @@ Workspace DocsをWebsiteへ直接接続する変更は、公開移行後の別�
 - Pages/domain切替状態と公開有効化の順序。これは本設計から変更しません。
 
 これらが判断・確認されるまで、本設計は移行作業の準備資料として扱います。
+
+## 参考資料
+
+- [Docusaurus plugin-content-docs 設定](https://docusaurus.io/docs/api/plugins/@docusaurus/plugin-content-docs): `path`、`routeBasePath`、`include`、`exclude`、複数docs pluginの設定
+- [Docusaurus Markdown links](https://docusaurus.io/docs/markdown-features/links): 同じplugin内の相対Markdownリンクとplugin間リンクの扱い
+- [Docusaurus assets](https://docusaurus.io/docs/markdown-features/assets): Markdown内画像・静的assetの解決
