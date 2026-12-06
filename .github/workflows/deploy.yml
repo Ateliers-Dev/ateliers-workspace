@@ -97,7 +97,7 @@ jobs:
             fi
           }
 
-          verify_route /docs/about/overview 'Overview'
+          verify_route /docs/about/overview 'Ateliers の理念と目標'
           verify_route /docs/development-guidelines/documentation-guidelines '文書設計原則'
           verify_route /docs/development-guidelines/technical-policies/ai-collaboration-policy 'AI 協働方針'
           verify_route /docs/development-guidelines/technical-policies/continuous-improvement-guidelines '継続的改善方針'
