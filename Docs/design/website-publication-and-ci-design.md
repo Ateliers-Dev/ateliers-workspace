@@ -8,7 +8,7 @@
 
 Ateliers共通の編集正本はWorkspace `Docs/`、Website固有の公開説明・事例・ブランド・サイト運営情報は `Website/content/` です。WebsiteのGit管理、Docusaurusでのroute生成、機密性は別々に判断します。公開Repository内にあることだけでWebsiteへ掲載しません。
 
-WebsiteはDocusaurus 3.10.2 classic presetのdocs pluginを一つ維持し、`path: '..'` でWorkspace repository rootを基点にします。`include` は `Website/content/**/*.{md,mdx}` と選択済み `Docs/...` 文書だけに限定し、Website内のstarter blogや `Website/docs/`、README、他のDocsを入力にしません。Workspace文書には既存routeの `slug` と `Docs/...` 形式のsidebar IDを付けます。初期root includeは `Website/blog/` の別MarkdownソースをDocusaurusが重ねて処理してMDX loader errorになりました。Website contentをplugin rootにした代案は、outside-root Docs routesの静的生成でDocItem解決に失敗しました。allowlistを厳密化したrepo root設計で両者を避け、PR buildで再検証しています。関連するDocusaurusの未対応ケースは [issue #11607](https://github.com/meta/docusaurus/issues/11607) に記録されています。
+WebsiteはDocusaurus 3.10.2 classic presetのWebsite content docs pluginを維持し、Workspace `Docs/` には `workspaceDocs` plugin instanceを追加します。双方の `routeBasePath` は既存の `docs` に揃え、選択Docsには既存URLを保持する `slug` を付けます。Website pluginは `path: 'content'` のみ、Workspace pluginは `path: '../Docs'` の下で公開allowlistだけを読むため、両者のMDX loader範囲は重なりません。初期root path案はWebsite `src/pages/markdown-page.mdx` に対して別loaderがMDX parseされbuild errorになりました。content pluginにoutside-root Docsを加える案は、7つのrouteを生成した後DocItemの静的描画で `undefined.id` に失敗しました。Docusaurus公式の[複数docs instance](https://docusaurus.io/docs/docs-multi-instance)機能で独立sourceを分離し、同じrouteBasePathで既存routeを維持する構成をbuild検証しています。選択外Docsはsecondary pluginの `include` にも入れません。
 
 | 旧Website公開path | 編集正本 | 公開route | 扱い |
 | --- | --- | --- | --- |
@@ -20,9 +20,9 @@ WebsiteはDocusaurus 3.10.2 classic presetのdocs pluginを一つ維持し、`pa
 | `Website/content/development-guidelines/technical-policies/continuous-improvement-guidelines.md` | `Docs/policies/continuous-improvement-policy.md` | `/docs/development-guidelines/technical-policies/continuous-improvement-guidelines` | Website複製を削除し、slugで旧route維持 |
 | — | `Docs/references/document-content-guidance.md` | `/docs/development-guidelines/document-content-guidance` | 新規route |
 
-`Website/content/` に残した公開Markdownには従来routeを保つ `slug` を付けています。共有Docs側も旧routeに必要なslugだけを持ちます。sidebar IDは新しい物理pathに合わせ、公開URLと相対Markdownリンクは別々に検証します。既存のAbout、Website運営、公開事例、Project Knowledge、保留中のbranch/Issue/visibility/Windows/SQLite資料は Websiteの公開原文を保持します。保留中候補をWorkspace正本へ移したり、内容をリライトしたりしていません。
+`Website/content/` に残した公開Markdownには従来routeを保つ `slug` を付けています。共有Docs側も旧routeに必要なslugだけを持ちます。Website sidebarからは既存routeへのlinkを維持し、Workspace Docs instanceにはDocs相対IDによる独立sidebarを与えます。公開URLと相対Markdownリンクは別々に検証します。既存のAbout、Website運営、公開事例、Project Knowledge、保留中のbranch/Issue/visibility/Windows/SQLite資料は Websiteの公開原文を保持します。保留中候補をWorkspace正本へ移したり、内容をリライトしたりしていません。
 
-実装allowlistは `Website/docusaurus.config.ts`、URL・サイドバー・非掲載文書の検証は `Website/scripts/verify-content-separation.mjs` が正本です。選択外の `Docs/` と `Website/docs/` はroute化されません。allowlistは公開・秘密境界ではありません。
+実装allowlistと2つのplugin instanceは `Website/docusaurus.config.ts`、Website sidebarは `Website/sidebars.ts`、Workspace Docs sidebarは `Website/workspace-docs-sidebars.ts`、URL・サイドバー・非掲載文書の検証は `Website/scripts/verify-content-separation.mjs` が正本です。選択外の `Docs/` と `Website/docs/` はroute化されません。allowlistは公開・秘密境界ではありません。
 
 ## CI変更検出
 
