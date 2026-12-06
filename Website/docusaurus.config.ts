@@ -72,7 +72,7 @@ const config: Config = {
       {
         id: 'workspaceDocs',
         path: '../Docs',
-        routeBasePath: '/',
+        routeBasePath: 'docs',
         tagsBasePath: 'workspace-tags',
         include: [
           'design/document-design-principles.md',
