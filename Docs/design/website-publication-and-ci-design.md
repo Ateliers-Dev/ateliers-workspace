@@ -8,21 +8,23 @@
 
 Ateliers共通の編集正本はWorkspace `Docs/`、Website固有の公開説明・事例・ブランド・サイト運営情報は `Website/content/` です。WebsiteのGit管理、Docusaurusでのroute生成、機密性は別々に判断します。公開Repository内にあることだけでWebsiteへ掲載しません。
 
-WebsiteはDocusaurus 3.10.2 classic presetのWebsite content docs pluginを維持し、Workspace `Docs/` には `workspaceDocs` plugin instanceを追加します。Website pluginは `path: 'content'` / `routeBasePath: 'docs'` を維持します。診断用の一時構成: Workspace Docs pluginのrouteBaseを独立させ、旧Website linksの切替要否を確認しています。採用構成はSSR・production serveの結果を確認後に記録します。両source rootは分かれ、MDX loader範囲は重なりません。初期root path案はWebsite `src/pages/markdown-page.mdx` に対して別loaderがMDX parseされbuild errorになりました。content pluginにoutside-root Docsを加える案は、7つのrouteを生成した後DocItemの静的描画で `undefined.id` に失敗しました。Docusaurus公式の[複数docs instance](https://docusaurus.io/docs/docs-multi-instance)機能で独立sourceを分離し、既存routeを保つ構成をbuild検証しています。選択外Docsはsecondary pluginの `include` にも入れません。
+WebsiteはDocusaurus 3.10.2 classic presetのWebsite content docs pluginを維持し、Workspace `Docs/` には `workspaceDocs` plugin instanceを追加します。Website pluginは `path: 'content'` / `routeBasePath: 'docs'` を維持します。Workspace pluginは `path: '../Docs'`、`routeBasePath: 'workspace-docs'`、明示allowlist 7文書を使います。Workspace Docsの公開先を別route baseに分けることで、root routeがサイト全体を捕捉する構成と、Website pluginとの `/docs` route root重複を避けます。従来の `routeBasePath: '/'` はproduction SSRでDocusaurus 404を生成しました。Website content rootからoutside Docsをincludeする案はDocItemの静的描画で `undefined.id` に失敗し、単一root案はWebsite `src/pages/markdown-page.mdx` とMDX loaderが重複しました。Docusaurus公式の[複数docs instance](https://docusaurus.io/docs/docs-multi-instance)機能でsource rootを分離し、WebsiteとWorkspace Docsを直接参照します。選択外Docsはsecondary pluginの `include` にも入れません。
 
-| 旧Website公開path | 編集正本 | 公開route | 扱い |
+| 旧Website公開path | 編集正本 | canonical route | 旧pathの扱い |
 | --- | --- | --- | --- |
-| `Website/content/development-guidelines/documentation-guidelines.md` | `Docs/design/document-design-principles.md` | `/docs/development-guidelines/documentation-guidelines` | Website複製を削除し、slugで旧route維持 |
-| `Website/content/development-guidelines/technical-policies/development-process-guidelines.md` | `Docs/workflows/implementation-workflow.md` | `/docs/development-guidelines/technical-policies/development-process-guidelines` | Website複製を削除し、slugで旧route維持 |
-| `Website/content/development-guidelines/technical-policies/review-process-guidelines.md` | `Docs/workflows/review-workflow.md` | `/docs/development-guidelines/technical-policies/review-process-guidelines` | Website複製を削除し、slugで旧route維持 |
-| `Website/content/development-guidelines/technical-policies/quality-guidelines.md` | `Docs/policies/review-quality-policy.md` | `/docs/development-guidelines/technical-policies/quality-guidelines` | Website複製を削除し、slugで旧route維持 |
-| `Website/content/development-guidelines/technical-policies/ai-collaboration-policy.md` | `Docs/policies/ai-collaboration-policy.md` | `/docs/development-guidelines/technical-policies/ai-collaboration-policy` | Website複製を削除し、slugで旧route維持 |
-| `Website/content/development-guidelines/technical-policies/continuous-improvement-guidelines.md` | `Docs/policies/continuous-improvement-policy.md` | `/docs/development-guidelines/technical-policies/continuous-improvement-guidelines` | Website複製を削除し、slugで旧route維持 |
-| — | `Docs/references/document-content-guidance.md` | `/docs/development-guidelines/document-content-guidance` | 新規route |
+| `Website/content/development-guidelines/documentation-guidelines.md` | `Docs/design/document-design-principles.md` | `/workspace-docs/development-guidelines/documentation-guidelines` | 複製を削除。既存pathはredirect pageで維持 |
+| `Website/content/development-guidelines/technical-policies/development-process-guidelines.md` | `Docs/workflows/implementation-workflow.md` | `/workspace-docs/development-guidelines/technical-policies/development-process-guidelines` | 複製を削除。既存pathはredirect pageで維持 |
+| `Website/content/development-guidelines/technical-policies/review-process-guidelines.md` | `Docs/workflows/review-workflow.md` | `/workspace-docs/development-guidelines/technical-policies/review-process-guidelines` | 複製を削除。既存pathはredirect pageで維持 |
+| `Website/content/development-guidelines/technical-policies/quality-guidelines.md` | `Docs/policies/review-quality-policy.md` | `/workspace-docs/development-guidelines/technical-policies/quality-guidelines` | 複製を削除。既存pathはredirect pageで維持 |
+| `Website/content/development-guidelines/technical-policies/ai-collaboration-policy.md` | `Docs/policies/ai-collaboration-policy.md` | `/workspace-docs/development-guidelines/technical-policies/ai-collaboration-policy` | 複製を削除。既存pathはredirect pageで維持 |
+| `Website/content/development-guidelines/technical-policies/continuous-improvement-guidelines.md` | `Docs/policies/continuous-improvement-policy.md` | `/workspace-docs/development-guidelines/technical-policies/continuous-improvement-guidelines` | 複製を削除。既存pathはredirect pageで維持 |
+| — | `Docs/references/document-content-guidance.md` | `/workspace-docs/development-guidelines/document-content-guidance` | 既存公開pathをredirect pageで維持 |
 
-`Website/content/` に残した公開Markdownには従来routeを保つ `slug` を付けています。共有Docs側も旧routeに必要なslugだけを持ちます。Website sidebarからは既存routeへのlinkを維持し、Workspace Docs instanceにはDocs相対IDによる独立sidebarを与えます。公開URLと相対Markdownリンクは別々に検証します。既存のAbout、Website運営、公開事例、Project Knowledge、保留中のbranch/Issue/visibility/Windows/SQLite資料は Websiteの公開原文を保持します。保留中候補をWorkspace正本へ移したり、内容をリライトしたりしていません。
+旧pathのredirect pageは `Website/src/pages/docs/` と共有 `WorkspaceDocsRedirect` componentから生成します。redirect pageはWorkspace Docs本文を複製せず、hydration後に正本routeへ遷移し、queryとheading fragmentを引き継ぎます。canonicalは新route、redirect pageは `noindex` とし、sitemapから旧pathを除外して正本routeを掲載します。Website sidebarはcanonical routeへ直接linkし、既存の外部linkとMarkdown参照はredirect pageを通じて利用できます。
 
-実装allowlistと2つのplugin instanceは `Website/docusaurus.config.ts`、Website sidebarは `Website/sidebars.ts`、Workspace Docs sidebarは `Website/workspace-docs-sidebars.ts`、URL・サイドバー・非掲載文書の検証は `Website/scripts/verify-content-separation.mjs` が正本です。選択外の `Docs/` と `Website/docs/` はroute化されません。allowlistは公開・秘密境界ではありません。
+`Website/content/` に残した公開Markdownには従来routeを保つ `slug` を付けています。Workspace DocsのsidebarはDocs相対IDを使います。公開URL、SSR本文、redirect target、sitemap、相対Markdown linksを別々に検証します。既存のAbout、Website運営、公開事例、Project Knowledge、保留中のbranch/Issue/visibility/Windows/SQLite資料はWebsiteの公開原文を保持します。保留中候補をWorkspace正本へ移したり、内容をリライトしたりしていません。
+
+実装allowlistと2つのplugin instanceは `Website/docusaurus.config.ts`、Website sidebarは `Website/sidebars.ts`、Workspace Docs sidebarは `Website/workspace-docs-sidebars.ts`、旧route shimは `Website/src/pages/docs/` と `Website/src/components/WorkspaceDocsRedirect.tsx`、URL・SSR・redirect・sitemap・非掲載文書の検証は `Website/scripts/verify-content-separation.mjs` が正本です。選択外の `Docs/` と `Website/docs/` はroute化されません。allowlistは公開・秘密境界ではありません。
 
 ## CI変更検出
 
@@ -45,7 +47,7 @@ flowchart TD
   M[workflow_dispatch] --> I
   I --> T[content-separation check]
   T --> B[Docusaurus build]
-  B --> H[development-server smoke test]
+  B --> H[production build serve route test]
   H --> A[build artifact]
   A --> P{main push and\nPAGES_DEPLOY_ENABLED=true?}
   P -->|no / PR| N[Pages artifact and deploy skip]
