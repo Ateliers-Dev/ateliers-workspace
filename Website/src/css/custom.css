@@ -1,0 +1,61 @@
+/**
+ * ここに含まれるCSSはグローバルに適用されます。
+ * クラシックテンプレートではデフォルトでInfimaがバンドルされています。Infimaは、
+ * コンテンツ中心のウェブサイトに適したCSSフレームワークです。
+ */
+
+/* ここでデフォルトのInfima変数を上書きできます。 */
+:root {
+  --ifm-font-family-base:
+  "Noto Sans JP", "Segoe UI", sans-serif;
+
+  --ifm-font-size-base: 16px;
+  --ifm-font-weight-base: 400;
+  --ifm-heading-font-weight: 700;
+  --ifm-line-height-base: 1.75;
+
+  --ifm-color-primary: #308657;
+  --ifm-color-primary-dark: #1f5c3a;
+  --ifm-color-primary-darker: #277148;
+  --ifm-color-primary-darkest: #205d3b;
+  --ifm-color-primary-light: #33925d;
+  --ifm-color-primary-lighter: #359962;
+  --ifm-color-primary-lightest: #3cad6e;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(150, 255, 150, 0.2);
+}
+/* 視認性の問題から、ダークモードではより明るいパレットを選ぶべきです。 */
+[data-theme='dark'] {
+  --ifm-color-primary: #00adb5;
+  --ifm-color-primary-dark: #008080;
+  --ifm-color-primary-darker: #006666;
+  --ifm-color-primary-darkest: #1a8870;
+  --ifm-color-primary-light: #4cdddd;
+  --ifm-color-primary-lighter: #7ff6f6;
+  --ifm-color-primary-lightest: #4fddbf;
+  --docusaurus-highlighted-code-line-bg: rgba(150, 150, 255, 0.2);
+}
+
+/* .navbar--fixed-top: 全ページのトップナビゲーションバー */
+.navbar--fixed-top {
+  background-color: #FFFFFF !important;
+}
+[data-theme='dark'] .navbar--fixed-top {
+  background-color: #111111 !important;
+}
+
+/* .hero--primary: トップページのタイトル背景 */
+.hero--primary {
+  background-color: #8A9 !important;
+}
+[data-theme='dark'] .hero--primary {
+  background-color: #333333 !important;
+}
+
+/* .footer--dark: 全ページのフッター */
+.footer--dark {
+  background-color: #455 !important;
+}
+[data-theme='dark'] .footer--dark {
+  background-color: #111111 !important;
+}
