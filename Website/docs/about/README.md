@@ -12,8 +12,8 @@ Ateliers-Dev の活動概要やメンバー、組織の取り組みを紹介す�
 
 ## 文書一覧
 
-- [活動概要](overview.md)
-- [メンバー](members.md)
-- [AI コンプライアンス教育](ai-compliance-education.md)：人間と AI の協働における教育・行動・改善の取り組み。
+- [活動概要](../../content/about/overview.md)
+- [メンバー](../../content/about/members.md)
+- [AI コンプライアンス教育](../../content/about/ai-compliance-education.md)：人間と AI の協働における教育・行動・改善の取り組み。
 
 公開する情報の原本は `content/about/` にあります。掲載内容の変更で案内が変わる場合は、この README と [docs README](../README.md) を更新してください。
