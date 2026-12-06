@@ -1,3 +1,7 @@
+---
+slug: /development-guidelines/technical-policies/repository-visibility-policy
+---
+
 # Ateliers-Dev リポジトリの公開・非公開方針
 
 > 作成日: 2026-11-23

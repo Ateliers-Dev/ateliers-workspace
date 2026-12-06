@@ -1,4 +1,5 @@
 ---
+slug: /project-knowledge/nuget-package-feed-technical
 title: NuGet パッケージ配布基盤の技術解説
 description: Sleet 7.2.0 と Cloudflare R2 を用いた PoC の構成、検証結果、保守上の注意をまとめます。
 ---

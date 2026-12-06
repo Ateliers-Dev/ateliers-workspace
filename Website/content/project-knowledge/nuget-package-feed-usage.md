@@ -1,4 +1,5 @@
 ---
+slug: /project-knowledge/nuget-package-feed-usage
 title: NuGet パッケージ配布基盤の利用ガイド
 description: Ateliers のリポジトリで NuGet パッケージを利用・管理する開発者向けガイドです。
 ---

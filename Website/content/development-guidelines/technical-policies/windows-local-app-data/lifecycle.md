@@ -1,4 +1,5 @@
 ---
+slug: /development-guidelines/technical-policies/windows-local-app-data/lifecycle
 title: Windows ローカルデータの作成・更新・削除
 sidebar_label: 作成・更新・削除と移行
 sidebar_position: 3

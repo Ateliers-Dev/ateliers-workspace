@@ -1,4 +1,5 @@
 ---
+slug: /development-guidelines/technical-policies/windows-local-app-data/temporary-data
 title: Windows 一時データと容量管理
 sidebar_label: 一時データと容量管理
 sidebar_position: 5

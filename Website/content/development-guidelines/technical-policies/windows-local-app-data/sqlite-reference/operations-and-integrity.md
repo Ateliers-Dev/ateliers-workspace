@@ -1,4 +1,5 @@
 ---
+slug: /development-guidelines/technical-policies/windows-local-app-data/sqlite-reference/operations-and-integrity
 title: SQLite ローカル DB の運用・完全性・セキュリティ
 sidebar_label: 運用・完全性・セキュリティ
 sidebar_position: 3

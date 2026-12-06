@@ -1,4 +1,5 @@
 ---
+slug: /development-guidelines/continuous-improvement/documentation-and-reporting-granularity-2026
 title: 管理者向け文書・報告の情報粒度改善
 description: 管理者の判断しやすさと実装者が必要とする技術詳細の両立に向けた改善事例を記録します。
 ---
@@ -11,7 +12,7 @@ description: 管理者の判断しやすさと実装者が必要とする技術�
 
 **状態：継続観察中。実運用で改善効果が定着したかは未評価です。**
 
-この事例は[継続的改善ガイドライン](../technical-policies/continuous-improvement-guidelines.md)に沿って記録しています。事象、検討手順、対処・結果は別々の ID で管理し、個数を 1:1:1 に揃えません。
+この事例は[継続的改善方針](/docs/development-guidelines/technical-policies/continuous-improvement-guidelines)に沿って記録しています。事象、検討手順、対処・結果は別々の ID で管理し、個数を 1:1:1 に揃えません。
 
 ## 事象（Observation）
 
@@ -77,8 +78,8 @@ PR上の記録では概要の主張を要件・設計原本と照合し、独立
 
 ## 関連資料
 
-- [ドキュメント作成ガイドライン](../documentation-guidelines.md)
-- [継続的改善ガイドライン](../technical-policies/continuous-improvement-guidelines.md)
+- [文書設計原則](/docs/development-guidelines/documentation-guidelines)
+- [継続的改善方針](/docs/development-guidelines/technical-policies/continuous-improvement-guidelines)
 - [ateliers-website PR #26](https://github.com/Ateliers-Dev/ateliers-website/pull/26)
 - [ateliers-ai-skills PR #35](https://github.com/Ateliers-Dev/ateliers-ai-skills/pull/35)
 - [ateliers-ai-orchestrator PR #7](https://github.com/Ateliers-Dev/ateliers-ai-orchestrator/pull/7)

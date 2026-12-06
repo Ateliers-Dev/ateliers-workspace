@@ -1,4 +1,5 @@
 ---
+slug: /development-guidelines/technical-policies/windows-local-app-data/storage-layout
 title: Windows ローカルデータの保存場所と分類
 sidebar_label: 保存場所とデータ分類
 sidebar_position: 2

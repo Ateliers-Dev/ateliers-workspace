@@ -1,4 +1,5 @@
 ---
+slug: /about/members
 title: Members
 sidebar_label: Members
 sidebar_position: 1

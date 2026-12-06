@@ -1,4 +1,5 @@
 ---
+slug: /about/overview
 title: Ateliers の理念と目標
 sidebar_position: 1
 displayed_sidebar: null

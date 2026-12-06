@@ -1,4 +1,5 @@
 ---
+slug: /development-guidelines/technical-policies/templates/development-plan-template
 title: 開発計画テンプレート
 sidebar_label: 開発計画テンプレート
 sidebar_position: 1
