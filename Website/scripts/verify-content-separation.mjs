@@ -127,8 +127,11 @@ for (const route of publishedRoutes) {
       ? path.join(routePath, 'index.html')
       : `${routePath}.html`;
     const html = readFileSync(htmlPath, 'utf8');
-    const canonicalHref = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1];
-    const hasNoIndex = /<meta\b[^>]*name=["']robots["'][^>]*content=["']noindex["']/i.test(html);
+    const canonicalTag = html.match(/<link\\b[^>]*>/gi)?.find((tag) => /\\brel=["']canonical["']/i.test(tag));
+    const canonicalHref = canonicalTag?.match(/\\bhref=["']([^"']+)["']/i)?.[1];
+    const robotsTag = html.match(/<meta\\b[^>]*>/gi)?.find((tag) => /\\bname=["']robots["']/i.test(tag));
+    const robotsContent = robotsTag?.match(/\\bcontent=["']([^"']+)["']/i)?.[1];
+    const hasNoIndex = robotsContent?.toLowerCase().split(/\\s+/).includes('noindex') ?? false;
     const expectedCanonical = `https://ateliers.dev${redirectTarget}`;
     if (
       canonicalHref !== expectedCanonical ||
@@ -136,7 +139,7 @@ for (const route of publishedRoutes) {
       !html.includes(redirectTarget) ||
       /ページが見つかりません|Page Not Found|Page not found/i.test(html)
     ) {
-      throw new Error(`Legacy route redirect is incomplete: /${route}; expectedCanonical=${expectedCanonical}; canonical=${canonicalHref ?? '(missing)'}; noindex=${hasNoIndex}`);
+      throw new Error(`Legacy route redirect is incomplete: /${route}; expectedCanonical=${expectedCanonical}; canonical=${canonicalHref ?? '(missing)'}; robots=${robotsContent ?? '(missing)'}; noindex=${hasNoIndex}; metadata=${html.match(/<(?:link|meta)\\b[^>]*(?:canonical|robots)[^>]*>/gi)?.join(' | ') ?? '(none)'}`);
     }
   }
   const expectedTitle = workspaceRouteTitles.get(route);
