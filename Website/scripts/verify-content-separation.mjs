@@ -127,10 +127,10 @@ for (const route of publishedRoutes) {
       ? path.join(routePath, 'index.html')
       : `${routePath}.html`;
     const html = readFileSync(htmlPath, 'utf8');
-    const canonicalTag = html.match(/<link\b[^>]*>/gi)?.find((tag) => /\brel=["']canonical["']/i.test(tag));
-    const canonicalHref = canonicalTag?.match(/\bhref=["']([^"']+)["']/i)?.[1];
-    const robotsTag = html.match(/<meta\b[^>]*>/gi)?.find((tag) => /\bname=["']robots["']/i.test(tag));
-    const robotsContent = robotsTag?.match(/\bcontent=["']([^"']+)["']/i)?.[1];
+    const canonicalTag = html.match(/<link\b[^>]*>/gi)?.find((tag) => /\brel=["']?canonical["']?/i.test(tag));
+    const canonicalHref = canonicalTag?.match(/\bhref=["']?([^"'\s>]+)["']?/i)?.[1];
+    const robotsTag = html.match(/<meta\b[^>]*>/gi)?.find((tag) => /\bname=["']?robots["']?/i.test(tag));
+    const robotsContent = robotsTag?.match(/\bcontent=["']?([^"'\s/>]+)["']?/i)?.[1];
     const hasNoIndex = robotsContent?.toLowerCase().split(/\s+/).includes('noindex') ?? false;
     const expectedCanonical = `https://ateliers.dev${redirectTarget}`;
     if (
