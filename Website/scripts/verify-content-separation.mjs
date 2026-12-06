@@ -78,7 +78,7 @@ function routeExists(route) {
 
 const publishedRoutes = [
   'docs/about/overview',
-  'workspace-docs/development-guidelines/website-management',
+  'docs/development-guidelines/website-management',
   'workspace-docs/development-guidelines/documentation-guidelines',
   'workspace-docs/development-guidelines/document-content-guidance',
   'workspace-docs/development-guidelines/technical-policies/ai-collaboration-policy',
@@ -133,12 +133,12 @@ for (const route of [
 const legacyRoutePages = [
   'docs/index.html',
   'docs/about/index.html',
-  'workspace-docs/development-guidelines/index.html',
-  'workspace-docs/development-guidelines/continuous-improvement/index.html',
-  'workspace-docs/development-guidelines/technical-policies/index.html',
-  'workspace-docs/development-guidelines/technical-policies/templates/index.html',
-  'workspace-docs/development-guidelines/technical-policies/windows-local-app-data/index.html',
-  'workspace-docs/development-guidelines/technical-policies/windows-local-app-data/sqlite-reference/index.html',
+  'docs/development-guidelines/index.html',
+  'docs/development-guidelines/continuous-improvement/index.html',
+  'docs/development-guidelines/technical-policies/index.html',
+  'docs/development-guidelines/technical-policies/templates/index.html',
+  'docs/development-guidelines/technical-policies/windows-local-app-data/index.html',
+  'docs/development-guidelines/technical-policies/windows-local-app-data/sqlite-reference/index.html',
   'docs/tutorial-basics/index.html',
   'docs/tutorial-extras/index.html',
 ];
