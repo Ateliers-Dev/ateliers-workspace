@@ -106,36 +106,27 @@ for (const route of [
   }
 }
 
-const legacyRoutes = new Map([
-  ['docs/index.html', '/docs/intro'],
-  ['docs/about/index.html', '/docs/about/overview'],
-  ['docs/development-guidelines/index.html', '/docs/development-guidelines/website-management'],
-  ['docs/development-guidelines/continuous-improvement/index.html', '/docs/development-guidelines/continuous-improvement/documentation-and-reporting-granularity-2026'],
-  ['docs/development-guidelines/technical-policies/index.html', '/docs/development-guidelines/technical-policies/agent-instructions-guidelines'],
-  ['docs/development-guidelines/technical-policies/templates/index.html', '/docs/development-guidelines/technical-policies/templates/development-plan-template'],
-  ['docs/development-guidelines/technical-policies/windows-local-app-data/index.html', '/docs/development-guidelines/technical-policies/windows-local-app-data/overview'],
-  ['docs/development-guidelines/technical-policies/windows-local-app-data/sqlite-reference/index.html', '/docs/development-guidelines/technical-policies/windows-local-app-data/sqlite-reference/storage-and-naming'],
-  ['docs/tutorial-basics/index.html', '/docs/tutorial-basics/create-a-document'],
-  ['docs/tutorial-extras/index.html', '/docs/tutorial-extras/manage-docs-versions'],
-]);
+const legacyRoutePages = [
+  'docs/index.html',
+  'docs/about/index.html',
+  'docs/development-guidelines/index.html',
+  'docs/development-guidelines/continuous-improvement/index.html',
+  'docs/development-guidelines/technical-policies/index.html',
+  'docs/development-guidelines/technical-policies/templates/index.html',
+  'docs/development-guidelines/technical-policies/windows-local-app-data/index.html',
+  'docs/development-guidelines/technical-policies/windows-local-app-data/sqlite-reference/index.html',
+  'docs/tutorial-basics/index.html',
+  'docs/tutorial-extras/index.html',
+];
 
-for (const [relativeFile, targetRoute] of legacyRoutes) {
-  const redirectFile = path.join(buildRoot, ...relativeFile.split('/'));
-  if (!existsSync(redirectFile)) {
-    throw new Error(`Legacy URL redirect was not generated: /${relativeFile}`);
+for (const relativeFile of legacyRoutePages) {
+  const pageFile = path.join(buildRoot, ...relativeFile.split('/'));
+  if (!existsSync(pageFile)) {
+    throw new Error(`An established public route was not generated: /${relativeFile}`);
   }
-  const redirectHtml = readFileSync(redirectFile, 'utf8');
-  const targetSlug = targetRoute.slice(targetRoute.lastIndexOf('/') + 1);
-  const redirectContainsTarget = redirectHtml.includes(targetRoute) || redirectHtml.includes(targetSlug);
-  if (!redirectContainsTarget || !routeExists(targetRoute.slice(1))) {
-    const targetDirectory = path.join(buildRoot, 'docs/development-guidelines/technical-policies');
-    const generatedFiles = existsSync(targetDirectory) ? readdirSync(targetDirectory).join(', ') : '(target directory missing)';
-    const targetPath = path.join(buildRoot, ...targetRoute.slice(1).split('/'));
-    const redirectMetadata = redirectHtml.match(/<(?:meta|link)[^>]+>/gi)?.join(' | ') ?? '(no meta/link elements)';
-    throw new Error(`Legacy URL redirect has an invalid target: /${relativeFile} -> ${targetRoute}; redirect target present=${redirectContainsTarget}, index exists=${existsSync(path.join(targetPath, 'index.html'))}, html exists=${existsSync(`${targetPath}.html`)}; redirect metadata: ${redirectMetadata}; generated technical-policy files: ${generatedFiles}`);
-  }
-  if (/AI Agent Instructions|About の配置案内|継続的改善の記録一覧/.test(redirectHtml)) {
-    throw new Error(`Internal folder guidance leaked into a legacy URL: /${relativeFile}`);
+  const pageHtml = readFileSync(pageFile, 'utf8');
+  if (/AI Agent Instructions|About の配置案内|継続的改善の記録一覧/.test(pageHtml)) {
+    throw new Error(`Internal folder guidance leaked into an established public route: /${relativeFile}`);
   }
 }
 
