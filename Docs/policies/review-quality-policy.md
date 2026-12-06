@@ -1,5 +1,5 @@
 ---
-slug: /development-guidelines/technical-policies/quality-guidelines
+slug: development-guidelines/technical-policies/quality-guidelines
 ---
 
 # レビュー品質方針
