@@ -127,8 +127,16 @@ for (const route of publishedRoutes) {
       ? path.join(routePath, 'index.html')
       : `${routePath}.html`;
     const html = readFileSync(htmlPath, 'utf8');
-    if (!html.includes(redirectTarget) || !html.includes('canonical') || /ページが見つかりません|Page Not Found|Page not found/i.test(html)) {
-      throw new Error(`Legacy route redirect is incomplete: /${route} -> ${redirectTarget}`);
+    const canonicalHref = html.match(/<link\\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1];
+    const hasNoIndex = /<meta\\b[^>]*name=["']robots["'][^>]*content=["']noindex["']/i.test(html);
+    const expectedCanonical = `https://ateliers.dev${redirectTarget}`;
+    if (
+      canonicalHref !== expectedCanonical ||
+      !hasNoIndex ||
+      !html.includes(redirectTarget) ||
+      /ページが見つかりません|Page Not Found|Page not found/i.test(html)
+    ) {
+      throw new Error(`Legacy route redirect is incomplete: /${route}; expectedCanonical=${expectedCanonical}; canonical=${canonicalHref ?? '(missing)'}; noindex=${hasNoIndex}`);
     }
   }
   const expectedTitle = workspaceRouteTitles.get(route);
