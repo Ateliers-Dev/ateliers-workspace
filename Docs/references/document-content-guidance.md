@@ -1,5 +1,5 @@
 ---
-slug: /development-guidelines/document-content-guidance
+slug: /docs/development-guidelines/document-content-guidance
 ---
 
 # 文書内容ガイダンス
