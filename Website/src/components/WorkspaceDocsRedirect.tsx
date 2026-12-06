@@ -10,7 +10,7 @@ export default function WorkspaceDocsRedirect({target, title}: WorkspaceDocsRedi
   const targetUrl = `${target}/`;
 
   useEffect(() => {
-    window.location.replace(targetUrl);
+    window.location.replace(`${targetUrl}${window.location.search}${window.location.hash}`);
   }, [targetUrl]);
 
   return (
@@ -19,7 +19,6 @@ export default function WorkspaceDocsRedirect({target, title}: WorkspaceDocsRedi
         <title>{title} | Ateliers</title>
         <meta name="robots" content="noindex" />
         <link rel="canonical" href={`https://ateliers.dev${targetUrl}`} />
-        <meta httpEquiv="refresh" content={`0;url=${targetUrl}`} />
       </Head>
       <main>
         <h1>ページを移動しました</h1>
