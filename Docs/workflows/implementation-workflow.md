@@ -1,6 +1,6 @@
 ---
 slug: /development-guidelines/technical-policies/development-process-guidelines
-id: Docs/workflows/implementation-workflow
+id: implementation-workflow
 ---
 
 # Implementation Workflow

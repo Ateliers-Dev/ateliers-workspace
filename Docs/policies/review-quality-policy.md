@@ -1,6 +1,6 @@
 ---
 slug: /development-guidelines/technical-policies/quality-guidelines
-id: Docs/policies/review-quality-policy
+id: review-quality-policy
 ---
 
 # レビュー品質方針

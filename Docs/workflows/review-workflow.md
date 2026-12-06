@@ -1,6 +1,6 @@
 ---
 slug: /development-guidelines/technical-policies/review-process-guidelines
-id: Docs/workflows/review-workflow
+id: review-workflow
 ---
 
 # Review Workflow
