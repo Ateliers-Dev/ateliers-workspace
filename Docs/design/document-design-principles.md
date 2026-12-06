@@ -1,6 +1,5 @@
 ---
 slug: /development-guidelines/documentation-guidelines
-id: document-design-principles
 ---
 
 # 文書設計原則

@@ -1,6 +1,5 @@
 ---
 slug: /development-guidelines/technical-policies/continuous-improvement-guidelines
-id: continuous-improvement-policy
 ---
 
 # 継続的改善方針

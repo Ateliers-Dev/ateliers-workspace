@@ -1,6 +1,5 @@
 ---
 slug: /development-guidelines/document-content-guidance
-id: document-content-guidance
 ---
 
 # 文書内容ガイダンス
