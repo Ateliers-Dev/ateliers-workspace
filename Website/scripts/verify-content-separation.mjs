@@ -10,8 +10,8 @@ const internalDocsRoot = path.join(websiteRoot, 'docs');
 const buildRoot = path.join(websiteRoot, 'build');
 const config = readFileSync(configPath, 'utf8');
 
-if (!/docs:\s*\{[\s\S]*?path:\s*['"]content['"]/.test(config) || !/routeBasePath:\s*['"]docs['"]/.test(config)) {
-  throw new Error('The Docusaurus docs plugin must keep Website content as its root and preserve the docs route.');
+if (!/docs:\s*\{[\s\S]*?path:\s*['"]\.\.['"]/.test(config) || !/routeBasePath:\s*['"]docs['"]/.test(config)) {
+  throw new Error('The Docusaurus docs plugin must use the repository root with an explicit publication allowlist and preserve the docs route.');
 }
 
 const allowlistedDocs = [
@@ -24,11 +24,11 @@ const allowlistedDocs = [
   'Docs/workflows/review-workflow.md',
 ];
 for (const doc of allowlistedDocs) {
-  if (!config.includes(`'../../${doc}'`) || !existsSync(path.join(workspaceRoot, doc))) {
+  if (!config.includes(`'${doc}'`) || !existsSync(path.join(workspaceRoot, doc))) {
     throw new Error(`The published Docs allowlist is missing its source: ${doc}`);
   }
 }
-if (!config.includes("'**/*.{md,mdx}'") || config.includes("'../../Docs/**'")) {
+if (!config.includes("'Website/content/**/*.{md,mdx}'") || config.includes("'Docs/**'")) {
   throw new Error('Only Website content and individually selected Workspace Docs may enter the docs plugin.');
 }
 
