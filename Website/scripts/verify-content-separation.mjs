@@ -153,10 +153,12 @@ if (!existsSync(sitemapPath)) {
 }
 const sitemap = readFileSync(sitemapPath, 'utf8');
 const sitemapPaths = new Set(
-  [...sitemap.matchAll(/<loc>(.*?)<\\/loc>/g)].map((match) =>
-    new URL(match[1]).pathname.replace(/\\/+$/, ''),
-  ),
+  sitemap.split('<loc>').slice(1).map((entry) => {
+    const pathname = new URL(entry.split('</loc>')[0]).pathname;
+    return pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  }),
 );
+
 for (const route of workspaceRouteTitles.keys()) {
   if (!sitemapPaths.has(`/${route}`)) {
     throw new Error(`Canonical Workspace Docs route is missing from the sitemap: /${route}`);
