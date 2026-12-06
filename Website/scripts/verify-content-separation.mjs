@@ -89,9 +89,30 @@ const publishedRoutes = [
   'docs/intro',
 ];
 
+const workspaceRouteTitles = new Map([
+  ['docs/development-guidelines/documentation-guidelines', '文書設計原則'],
+  ['docs/development-guidelines/technical-policies/ai-collaboration-policy', 'AI 協働方針'],
+  ['docs/development-guidelines/technical-policies/continuous-improvement-guidelines', '継続的改善方針'],
+  ['docs/development-guidelines/technical-policies/quality-guidelines', 'レビュー品質方針'],
+  ['docs/development-guidelines/document-content-guidance', '文書内容ガイダンス'],
+  ['docs/development-guidelines/technical-policies/development-process-guidelines', 'Implementation Workflow'],
+  ['docs/development-guidelines/technical-policies/review-process-guidelines', 'Review Workflow'],
+]);
+
 for (const route of publishedRoutes) {
   if (!routeExists(route)) {
     throw new Error(`Expected published route was not generated: /${route}`);
+  }
+  const expectedTitle = workspaceRouteTitles.get(route);
+  if (expectedTitle) {
+    const routePath = path.join(buildRoot, ...route.split('/'));
+    const htmlPath = existsSync(path.join(routePath, 'index.html'))
+      ? path.join(routePath, 'index.html')
+      : `${routePath}.html`;
+    const html = readFileSync(htmlPath, 'utf8');
+    if (!html.includes(expectedTitle) || /ページが見つかりません|Page Not Found|Page not found/i.test(html)) {
+      throw new Error(`Published route does not contain its expected server-rendered page: /${route}`);
+    }
   }
 }
 
