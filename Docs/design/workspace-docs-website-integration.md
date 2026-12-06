@@ -4,7 +4,7 @@
 > 更新日: 2026-12-06 JST  
 > 作成者: Codex
 
-> 状態: Ateliers の内容所有者による確認前の設計案。Website実装・公開切替の承認ではない。
+> 状態: 内容所有者の承認を受けた初期統合を実装済み。実装・URL・公開対象・CIの詳細は[Website公開・CI設計](website-publication-and-ci-design.md)を参照。
 
 ## 目的と責務
 
@@ -14,7 +14,7 @@ Workspace Docsは、Ateliersに帰属する共有方針・実践方法の編集�
 
 ## 情報源とDocusaurus構成
 
-現在のWebsiteは、`Website/docusaurus.config.ts` のclassic preset docs pluginから `Website/content/` を読み、`Website/sidebars.ts` がAbout、Development Guidelines、Project Knowledgeを編成します。Workspace Docsは同じRepositoryの `Docs/` にあります。Docusaurus 3.10.2の隔離PoCでは、Website外のDocsを入力として読み、公開subset・Markdown/MDX・relative links・assets・sidebar・slug・build出力を確認済みです。実際のWebsite移行後build・route・CIは未確認です。
+統合前のWebsiteは、`Website/docusaurus.config.ts` のclassic preset docs pluginから `Website/content/` を読み、`Website/sidebars.ts` がAbout、Development Guidelines、Project Knowledgeを編成していました。Workspace Docsは同じRepositoryの `Docs/` にあります。統合前の隔離PoCでは、Website外のDocsを入力として読み、公開subset・Markdown/MDX・relative links・assets・sidebar・slug・build出力を確認しました。
 
 実装時は既存classic presetのdocs pluginを一つの編集・route系統として維持し、その `path` をWebsiteディレクトリからWorkspace rootへ向けます。Websiteをbuildする作業ディレクトリを `Website/` に保つ場合、相対pathは `..` です。`routeBasePath` は現在の公開routeである `docs` を維持します。`include` はpathを基準とするMarkdown/MDXの公開allowlistにし、Websiteの公開contentとWorkspace Docsのうち公開を認めた文書だけを個別に加えます。`exclude` は非公開対象フォルダや下書きの補助的な除外として使います。`Website/content/**` を維持しつつ、必要な `Docs/policies/*.md`、`Docs/workflows/*.md`、文書設計原則などを列挙する形が候補です。全 `Docs/**/*.md` を一括公開する設定は採用しません。`include`/`exclude` はGitHub上のファイル可視性を制限せず、ルート保護・機密境界ではありません。
 
@@ -49,7 +49,11 @@ Workspace DocsをWebsiteへ直接接続する変更は、公開移行後の別�
 - Docusaurus pluginの統合設定とslug対応を実サイトで確認する実装PR。
 - Pages/domain切替状態と公開有効化の順序。これは本設計から変更しません。
 
-これらが判断・確認されるまで、本設計は移行作業の準備資料として扱います。
+### 初期統合の実装結果（2026-12-06）
+
+内容所有者と合意した責務・公開範囲に基づき、classic presetのdocs pluginを1つのまま維持し、`path: '..'`、`routeBasePath: 'docs'`、Website公開Markdownと選択済みDocsファイルの明示allowlistを実装しました。Website固有ページとActivity Log原本はWebsite側に維持し、同一責務の6つの公開コピーをallowlistから除き、Docs正本へ既存slugを割り当てました。`Website/docs/`、Docs README、未選択Docsはroute入力にしません。
+
+実際の公開・CI確認、対応する旧path→正本・公開route、保留した候補、Actionの選定とWorkflow図は[Website公開・CI設計](website-publication-and-ci-design.md)に記録します。Branch保護設定を変更せず、CI実行の成功と、GitHub側で必須checkが強制される設定を区別します。
 
 ## 参考資料
 

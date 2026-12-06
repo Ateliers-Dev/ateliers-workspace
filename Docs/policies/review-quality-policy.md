@@ -1,3 +1,7 @@
+---
+slug: /development-guidelines/technical-policies/quality-guidelines
+---
+
 # レビュー品質方針
 
 > 作成日: 2026-12-06 JST  

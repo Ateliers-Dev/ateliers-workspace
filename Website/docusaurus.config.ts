@@ -50,9 +50,20 @@ const config: Config = {
       'classic',
       {
         docs: {
-          path: 'content',
+          path: '..',
+          routeBasePath: 'docs',
+          include: [
+            'Website/content/**/*.{md,mdx}',
+            'Docs/design/document-design-principles.md',
+            'Docs/policies/ai-collaboration-policy.md',
+            'Docs/policies/continuous-improvement-policy.md',
+            'Docs/policies/review-quality-policy.md',
+            'Docs/references/document-content-guidance.md',
+            'Docs/workflows/implementation-workflow.md',
+            'Docs/workflows/review-workflow.md',
+          ],
           sidebarPath: './sidebars.ts',
-          editUrl: 'https://github.com/Ateliers-Dev/ateliers-website/edit/main/',
+          editUrl: ({docPath}) => `https://github.com/Ateliers-Dev/ateliers-workspace/edit/main/${docPath}`,
         },
         blog: false,
         theme: {

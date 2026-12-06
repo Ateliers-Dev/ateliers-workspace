@@ -1,3 +1,7 @@
+---
+slug: /development-guidelines/technical-policies/ai-collaboration-policy
+---
+
 # AI 協働方針
 
 > 作成日: 2026-12-06 JST  
