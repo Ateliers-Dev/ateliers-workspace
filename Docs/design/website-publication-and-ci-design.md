@@ -8,7 +8,7 @@
 
 Ateliers共通の編集正本はWorkspace `Docs/`、Website固有の公開説明・事例・ブランド・サイト運営情報は `Website/content/` です。WebsiteのGit管理、Docusaurusでのroute生成、機密性は別々に判断します。公開Repository内にあることだけでWebsiteへ掲載しません。
 
-WebsiteはDocusaurus 3.10.2 classic presetのWebsite content docs pluginを維持し、Workspace `Docs/` には `workspaceDocs` plugin instanceを追加します。Website pluginは `path: 'content'` / `routeBasePath: 'docs'` を維持します。Workspace pluginは `path: '../Docs'` と `routeBasePath: '/'` を使い、選択Docsのslugを `/docs/...` に設定して既存URLを保ちます。両source rootは分かれ、MDX loader範囲は重なりません。初期root path案はWebsite `src/pages/markdown-page.mdx` に対して別loaderがMDX parseされbuild errorになりました。content pluginにoutside-root Docsを加える案は、7つのrouteを生成した後DocItemの静的描画で `undefined.id` に失敗しました。Docusaurus公式の[複数docs instance](https://docusaurus.io/docs/docs-multi-instance)機能で独立sourceを分離し、既存routeを保つ構成をbuild検証しています。選択外Docsはsecondary pluginの `include` にも入れません。
+WebsiteはDocusaurus 3.10.2 classic presetのWebsite content docs pluginを維持し、Workspace `Docs/` には `workspaceDocs` plugin instanceを追加します。Website pluginは `path: 'content'` / `routeBasePath: 'docs'` を維持します。Workspace pluginは `path: '../Docs'` と `routeBasePath: 'docs'` を使い、選択Docsのslugは `/docs/` を除いた相対部分にして既存URLを保ちます。2 instanceはどちらも `/docs` 配下にrouteを持ち、Workspace Docsがサイトroot全体をroute baseとして占有しません。両source rootは分かれ、MDX loader範囲は重なりません。初期root path案はWebsite `src/pages/markdown-page.mdx` に対して別loaderがMDX parseされbuild errorになりました。content pluginにoutside-root Docsを加える案は、7つのrouteを生成した後DocItemの静的描画で `undefined.id` に失敗しました。Docusaurus公式の[複数docs instance](https://docusaurus.io/docs/docs-multi-instance)機能で独立sourceを分離し、既存routeを保つ構成をbuild検証しています。選択外Docsはsecondary pluginの `include` にも入れません。
 
 | 旧Website公開path | 編集正本 | 公開route | 扱い |
 | --- | --- | --- | --- |
@@ -66,3 +66,6 @@ flowchart TD
 - [Docusaurus Markdown links](https://docusaurus.io/docs/markdown-features/links)
 - [dorny/paths-filter README](https://github.com/dorny/paths-filter)
 - [dorny/paths-filter v4.0.3 release](https://github.com/dorny/paths-filter/releases/tag/v4.0.3)
+
+
+公開routeの復旧検証では、build出力のファイル存在に加えてWorkspace Docs 7 routeのHTML本文に期待する文書見出しが含まれ、Docusaurus 404 markerがないことを検査します。CI smoke testは開発serverではなくproduction buildを `docusaurus serve` で配信し、既存Website routeとWorkspace Docs 7 routeへのHTTP応答本文を確認します。公開URLでのroute/hydration確認はdeploy後に別途行います。
