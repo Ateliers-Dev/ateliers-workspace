@@ -10,7 +10,7 @@ Ateliers の複数プロジェクトで再利用する共通基準と、その�
 
 - [policies](policies/README.md): 共通の判断基準・責務・期待行動
 - [workflows](workflows/README.md): 活動の進行と受け渡し
-- [design](design/README.md): 文書・仕組みを設計する原則
+- [design](design/README.md): 文書・仕組みを設計する原則とWorkspace Docs/Website統合案
 - [references](references/README.md): 助言、モデル、根拠資料。規約ではない
 - [research](research/README.md): 出典に基づく調査、適用範囲と限界
 
