@@ -24,4 +24,3 @@ Ateliers-Dev の複数 repository に共通する開発と文書作成の基準�
 作業に応じた入口は[Docs](Docs/README.md)から選びます。実装活動は[Implementation Workflow](Docs/workflows/implementation-workflow.md)、レビューは[Review Workflow](Docs/workflows/review-workflow.md)と[Review Quality Policy](Docs/policies/review-quality-policy.md)、文書内容の助言は[文書内容ガイダンス](Docs/references/document-content-guidance.md)、情報設計は[文書設計原則](Docs/design/document-design-principles.md)を参照します。各Workflow・Policyは対象Repositoryの具体的な権限・手順を上書きしません。
 
 共有方針の編集正本は本WorkspaceのDocsです。Ateliers Websiteは公開・紹介層です。Websiteの公開本文・設定とDocsの編集正本を区別し、公開・切替を行う場合はその活動の権限と検証条件に従います。ここに列挙していない一律のテンプレート、分類、承認手順を新設することを要求しません。
-
