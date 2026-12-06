@@ -8,7 +8,7 @@
 
 Ateliers共通の編集正本はWorkspace `Docs/`、Website固有の公開説明・事例・ブランド・サイト運営情報は `Website/content/` です。WebsiteのGit管理、Docusaurusでのroute生成、機密性は別々に判断します。公開Repository内にあることだけでWebsiteへ掲載しません。
 
-WebsiteはDocusaurus 3.10.2 classic presetのWebsite content docs pluginを維持し、Workspace `Docs/` には `workspaceDocs` plugin instanceを追加します。双方の `routeBasePath` は既存の `docs` に揃え、選択Docsには既存URLを保持する `slug` を付けます。Website pluginは `path: 'content'` のみ、Workspace pluginは `path: '../Docs'` の下で公開allowlistだけを読むため、両者のMDX loader範囲は重なりません。初期root path案はWebsite `src/pages/markdown-page.mdx` に対して別loaderがMDX parseされbuild errorになりました。content pluginにoutside-root Docsを加える案は、7つのrouteを生成した後DocItemの静的描画で `undefined.id` に失敗しました。Docusaurus公式の[複数docs instance](https://docusaurus.io/docs/docs-multi-instance)機能で独立sourceを分離し、同じrouteBasePathで既存routeを維持する構成をbuild検証しています。選択外Docsはsecondary pluginの `include` にも入れません。
+WebsiteはDocusaurus 3.10.2 classic presetのWebsite content docs pluginを維持し、Workspace `Docs/` には `workspaceDocs` plugin instanceを追加します。Website pluginは `path: 'content'` / `routeBasePath: 'docs'` を維持します。Workspace pluginは `path: '../Docs'` と `routeBasePath: '/'` を使い、選択Docsのslugを `/docs/...` に設定して既存URLを保ちます。両source rootは分かれ、MDX loader範囲は重なりません。初期root path案はWebsite `src/pages/markdown-page.mdx` に対して別loaderがMDX parseされbuild errorになりました。content pluginにoutside-root Docsを加える案は、7つのrouteを生成した後DocItemの静的描画で `undefined.id` に失敗しました。Docusaurus公式の[複数docs instance](https://docusaurus.io/docs/docs-multi-instance)機能で独立sourceを分離し、既存routeを保つ構成をbuild検証しています。選択外Docsはsecondary pluginの `include` にも入れません。
 
 | 旧Website公開path | 編集正本 | 公開route | 扱い |
 | --- | --- | --- | --- |
