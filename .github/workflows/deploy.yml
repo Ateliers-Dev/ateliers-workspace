@@ -66,7 +66,7 @@ jobs:
         if: steps.changes.outputs.website == 'true' || github.event_name == 'workflow_dispatch'
         shell: bash
         run: |
-          ./node_modules/.bin/docusaurus start --host 127.0.0.1 --no-open > "$RUNNER_TEMP/docusaurus-start.log" 2>&1 &
+          ./node_modules/.bin/docusaurus serve --host 127.0.0.1 --port 3000 --no-open > "$RUNNER_TEMP/docusaurus-start.log" 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 30); do
@@ -81,6 +81,26 @@ jobs:
           done
           cat "$RUNNER_TEMP/docusaurus-start.log"
           exit 1
+
+          verify_route() {
+            local route="$1"
+            local expected="$2"
+            local body
+            body=$(curl --fail --silent --show-error --location "http://127.0.0.1:3000${route}") || return 1
+            if [[ "$body" != *"$expected"* ]] || [[ "$body" == *"ページが見つかりません"* ]]; then
+              echo "Production route did not render expected content: ${route}"
+              return 1
+            fi
+          }
+
+          verify_route /docs/about/overview 'Overview'
+          verify_route /docs/development-guidelines/documentation-guidelines '文書設計原則'
+          verify_route /docs/development-guidelines/technical-policies/ai-collaboration-policy 'AI 協働方針'
+          verify_route /docs/development-guidelines/technical-policies/continuous-improvement-guidelines '継続的改善方針'
+          verify_route /docs/development-guidelines/technical-policies/quality-guidelines 'レビュー品質方針'
+          verify_route /docs/development-guidelines/document-content-guidance '文書内容ガイダンス'
+          verify_route /docs/development-guidelines/technical-policies/development-process-guidelines 'Implementation Workflow'
+          verify_route /docs/development-guidelines/technical-policies/review-process-guidelines 'Review Workflow'
         working-directory: Website
 
       - name: Verify content and internal document separation
