@@ -1,5 +1,5 @@
 ---
-slug: development-guidelines/documentation-guidelines
+slug: /docs/development-guidelines/documentation-guidelines
 ---
 
 # 文書設計原則
