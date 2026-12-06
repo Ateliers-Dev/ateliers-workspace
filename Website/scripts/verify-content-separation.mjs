@@ -126,7 +126,9 @@ for (const [relativeFile, targetRoute] of legacyRoutes) {
   }
   const redirectHtml = readFileSync(redirectFile, 'utf8');
   if (!redirectHtml.includes(targetRoute) || !routeExists(targetRoute.slice(1))) {
-    throw new Error(`Legacy URL redirect has an invalid target: /${relativeFile} -> ${targetRoute}`);
+    const targetDirectory = path.join(buildRoot, 'docs/development-guidelines/technical-policies');
+    const generatedFiles = existsSync(targetDirectory) ? readdirSync(targetDirectory).join(', ') : '(target directory missing)';
+    throw new Error(`Legacy URL redirect has an invalid target: /${relativeFile} -> ${targetRoute}; generated technical-policy files: ${generatedFiles}`);
   }
   if (/AI Agent Instructions|About の配置案内|継続的改善の記録一覧/.test(redirectHtml)) {
     throw new Error(`Internal folder guidance leaked into a legacy URL: /${relativeFile}`);
@@ -134,3 +136,4 @@ for (const [relativeFile, targetRoute] of legacyRoutes) {
 }
 
 console.log('Workspace Docs sources, legacy public routes, and internal document exclusion are verified.');
+
