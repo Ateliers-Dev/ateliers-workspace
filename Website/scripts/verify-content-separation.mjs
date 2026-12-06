@@ -131,7 +131,8 @@ for (const [relativeFile, targetRoute] of legacyRoutes) {
     const targetDirectory = path.join(buildRoot, 'docs/development-guidelines/technical-policies');
     const generatedFiles = existsSync(targetDirectory) ? readdirSync(targetDirectory).join(', ') : '(target directory missing)';
     const targetPath = path.join(buildRoot, ...targetRoute.slice(1).split('/'));
-    throw new Error(`Legacy URL redirect has an invalid target: /${relativeFile} -> ${targetRoute}; redirect target present=${redirectContainsTarget}, index exists=${existsSync(path.join(targetPath, 'index.html'))}, html exists=${existsSync(`${targetPath}.html`)}; generated technical-policy files: ${generatedFiles}`);
+    const redirectMetadata = redirectHtml.match(/<(?:meta|link)[^>]+>/gi)?.join(' | ') ?? '(no meta/link elements)';
+    throw new Error(`Legacy URL redirect has an invalid target: /${relativeFile} -> ${targetRoute}; redirect target present=${redirectContainsTarget}, index exists=${existsSync(path.join(targetPath, 'index.html'))}, html exists=${existsSync(`${targetPath}.html`)}; redirect metadata: ${redirectMetadata}; generated technical-policy files: ${generatedFiles}`);
   }
   if (/AI Agent Instructions|About の配置案内|継続的改善の記録一覧/.test(redirectHtml)) {
     throw new Error(`Internal folder guidance leaked into a legacy URL: /${relativeFile}`);
