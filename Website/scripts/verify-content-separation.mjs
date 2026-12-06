@@ -108,12 +108,12 @@ const workspaceRouteTitles = new Map([
 
 const legacyRedirectTargets = new Map([
   ['docs/development-guidelines/documentation-guidelines', '/workspace-docs/development-guidelines/documentation-guidelines/'],
-  ['docs/development-guidelines/document-content-guidance', '/workspace-docs/development-guidelines/references/document-content-guidance'],
-  ['docs/development-guidelines/technical-policies/continuous-improvement-guidelines', '/workspace-docs/development-guidelines/policies/continuous-improvement-policy'],
-  ['docs/development-guidelines/technical-policies/ai-collaboration-policy', '/workspace-docs/development-guidelines/policies/ai-collaboration-policy'],
-  ['docs/development-guidelines/technical-policies/quality-guidelines', '/workspace-docs/development-guidelines/policies/review-quality-policy'],
-  ['docs/development-guidelines/technical-policies/review-process-guidelines', '/workspace-docs/development-guidelines/workflows/review-workflow'],
-  ['docs/development-guidelines/technical-policies/development-process-guidelines', '/workspace-docs/development-guidelines/workflows/implementation-workflow'],
+  ['docs/development-guidelines/document-content-guidance', '/workspace-docs/development-guidelines/document-content-guidance/'],
+  ['docs/development-guidelines/technical-policies/continuous-improvement-guidelines', '/workspace-docs/development-guidelines/technical-policies/continuous-improvement-guidelines/'],
+  ['docs/development-guidelines/technical-policies/ai-collaboration-policy', '/workspace-docs/development-guidelines/technical-policies/ai-collaboration-policy/'],
+  ['docs/development-guidelines/technical-policies/quality-guidelines', '/workspace-docs/development-guidelines/technical-policies/quality-guidelines/'],
+  ['docs/development-guidelines/technical-policies/review-process-guidelines', '/workspace-docs/development-guidelines/technical-policies/review-process-guidelines/'],
+  ['docs/development-guidelines/technical-policies/development-process-guidelines', '/workspace-docs/development-guidelines/technical-policies/development-process-guidelines/'],
 ]);
 
 for (const route of publishedRoutes) {
@@ -144,6 +144,27 @@ for (const route of publishedRoutes) {
       const hasNotFoundMarker = /ページが見つかりません|Page Not Found|Page not found/i.test(html);
       throw new Error(`Published route SSR mismatch: /${route}; expected=${expectedTitle}; title=${pageTitle}; h1=${pageHeading}; notFound=${hasNotFoundMarker}`);
     }
+  }
+}
+
+const sitemapPath = path.join(buildRoot, 'sitemap.xml');
+if (!existsSync(sitemapPath)) {
+  throw new Error('The Website sitemap is missing.');
+}
+const sitemap = readFileSync(sitemapPath, 'utf8');
+const sitemapPaths = new Set(
+  [...sitemap.matchAll(/<loc>(.*?)<\\/loc>/g)].map((match) =>
+    new URL(match[1]).pathname.replace(/\\/+$/, ''),
+  ),
+);
+for (const route of workspaceRouteTitles.keys()) {
+  if (!sitemapPaths.has(`/${route}`)) {
+    throw new Error(`Canonical Workspace Docs route is missing from the sitemap: /${route}`);
+  }
+}
+for (const route of legacyRedirectTargets.keys()) {
+  if (sitemapPaths.has(`/${route}`)) {
+    throw new Error(`Legacy redirect route must not be listed as canonical in the sitemap: /${route}`);
   }
 }
 
