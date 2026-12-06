@@ -111,7 +111,10 @@ for (const route of publishedRoutes) {
       : `${routePath}.html`;
     const html = readFileSync(htmlPath, 'utf8');
     if (!html.includes(expectedTitle) || /ページが見つかりません|Page Not Found|Page not found/i.test(html)) {
-      throw new Error(`Published route does not contain its expected server-rendered page: /${route}`);
+      const pageTitle = html.match(/<title[^>]*>(.*?)<\/title>/s)?.[1] ?? '(missing)';
+      const pageHeading = html.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1]?.replace(/<[^>]+>/g, '').trim() ?? '(missing)';
+      const hasNotFoundMarker = /ページが見つかりません|Page Not Found|Page not found/i.test(html);
+      throw new Error(`Published route SSR mismatch: /${route}; expected=${expectedTitle}; title=${pageTitle}; h1=${pageHeading}; notFound=${hasNotFoundMarker}`);
     }
   }
 }
