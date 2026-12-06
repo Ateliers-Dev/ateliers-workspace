@@ -50,17 +50,10 @@ const config: Config = {
       'classic',
       {
         docs: {
-          path: '..',
+          path: 'content',
           routeBasePath: 'docs',
           include: [
-            'Website/content/**/*.{md,mdx}',
-            'Docs/design/document-design-principles.md',
-            'Docs/policies/ai-collaboration-policy.md',
-            'Docs/policies/continuous-improvement-policy.md',
-            'Docs/policies/review-quality-policy.md',
-            'Docs/references/document-content-guidance.md',
-            'Docs/workflows/implementation-workflow.md',
-            'Docs/workflows/review-workflow.md',
+            '**/*.{md,mdx}',
           ],
           sidebarPath: './sidebars.ts',
           editUrl: ({docPath}) => `https://github.com/Ateliers-Dev/ateliers-workspace/edit/main/${docPath}`,
@@ -70,6 +63,29 @@ const config: Config = {
           customCss: './src/css/custom.css',
         },
       } satisfies Preset.Options,
+    ],
+  ],
+
+  plugins: [
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'workspaceDocs',
+        path: '../Docs',
+        routeBasePath: 'docs',
+        tagsBasePath: 'workspace-tags',
+        include: [
+          'design/document-design-principles.md',
+          'policies/ai-collaboration-policy.md',
+          'policies/continuous-improvement-policy.md',
+          'policies/review-quality-policy.md',
+          'references/document-content-guidance.md',
+          'workflows/implementation-workflow.md',
+          'workflows/review-workflow.md',
+        ],
+        sidebarPath: './workspace-docs-sidebars.ts',
+        editUrl: 'https://github.com/Ateliers-Dev/ateliers-workspace/edit/main/Docs/',
+      },
     ],
   ],
 
@@ -96,6 +112,13 @@ const config: Config = {
           type: 'docSidebar',
           sidebarId: 'developmentGuidelinesSidebar',
           label: 'Development Guidelines',
+          position: 'left',
+        },
+        {
+          type: 'docSidebar',
+          docsPluginId: 'workspaceDocs',
+          sidebarId: 'workspaceDocsSidebar',
+          label: 'Workspace 共通基準',
           position: 'left',
         },
         {
