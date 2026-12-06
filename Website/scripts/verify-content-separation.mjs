@@ -78,25 +78,25 @@ function routeExists(route) {
 
 const publishedRoutes = [
   'docs/about/overview',
-  'workspace-docs/development-guidelines/website-management',
-  'workspace-docs/development-guidelines/documentation-guidelines',
-  'workspace-docs/development-guidelines/document-content-guidance',
-  'workspace-docs/development-guidelines/technical-policies/ai-collaboration-policy',
-  'workspace-docs/development-guidelines/technical-policies/continuous-improvement-guidelines',
-  'workspace-docs/development-guidelines/technical-policies/development-process-guidelines',
-  'workspace-docs/development-guidelines/technical-policies/quality-guidelines',
-  'workspace-docs/development-guidelines/technical-policies/review-process-guidelines',
+  'docs/development-guidelines/website-management',
+  'docs/development-guidelines/documentation-guidelines',
+  'docs/development-guidelines/document-content-guidance',
+  'docs/development-guidelines/technical-policies/ai-collaboration-policy',
+  'docs/development-guidelines/technical-policies/continuous-improvement-guidelines',
+  'docs/development-guidelines/technical-policies/development-process-guidelines',
+  'docs/development-guidelines/technical-policies/quality-guidelines',
+  'docs/development-guidelines/technical-policies/review-process-guidelines',
   'docs/intro',
 ];
 
 const workspaceRouteTitles = new Map([
-  ['workspace-docs/development-guidelines/documentation-guidelines', '文書設計原則'],
-  ['workspace-docs/development-guidelines/technical-policies/ai-collaboration-policy', 'AI 協働方針'],
-  ['workspace-docs/development-guidelines/technical-policies/continuous-improvement-guidelines', '継続的改善方針'],
-  ['workspace-docs/development-guidelines/technical-policies/quality-guidelines', 'レビュー品質方針'],
-  ['workspace-docs/development-guidelines/document-content-guidance', '文書内容ガイダンス'],
-  ['workspace-docs/development-guidelines/technical-policies/development-process-guidelines', 'Implementation Workflow'],
-  ['workspace-docs/development-guidelines/technical-policies/review-process-guidelines', 'Review Workflow'],
+  ['docs/development-guidelines/documentation-guidelines', '文書設計原則'],
+  ['docs/development-guidelines/technical-policies/ai-collaboration-policy', 'AI 協働方針'],
+  ['docs/development-guidelines/technical-policies/continuous-improvement-guidelines', '継続的改善方針'],
+  ['docs/development-guidelines/technical-policies/quality-guidelines', 'レビュー品質方針'],
+  ['docs/development-guidelines/document-content-guidance', '文書内容ガイダンス'],
+  ['docs/development-guidelines/technical-policies/development-process-guidelines', 'Implementation Workflow'],
+  ['docs/development-guidelines/technical-policies/review-process-guidelines', 'Review Workflow'],
 ]);
 
 for (const route of publishedRoutes) {
@@ -133,12 +133,12 @@ for (const route of [
 const legacyRoutePages = [
   'docs/index.html',
   'docs/about/index.html',
-  'workspace-docs/development-guidelines/index.html',
-  'workspace-docs/development-guidelines/continuous-improvement/index.html',
-  'workspace-docs/development-guidelines/technical-policies/index.html',
-  'workspace-docs/development-guidelines/technical-policies/templates/index.html',
-  'workspace-docs/development-guidelines/technical-policies/windows-local-app-data/index.html',
-  'workspace-docs/development-guidelines/technical-policies/windows-local-app-data/sqlite-reference/index.html',
+  'docs/development-guidelines/index.html',
+  'docs/development-guidelines/continuous-improvement/index.html',
+  'docs/development-guidelines/technical-policies/index.html',
+  'docs/development-guidelines/technical-policies/templates/index.html',
+  'docs/development-guidelines/technical-policies/windows-local-app-data/index.html',
+  'docs/development-guidelines/technical-policies/windows-local-app-data/sqlite-reference/index.html',
   'docs/tutorial-basics/index.html',
   'docs/tutorial-extras/index.html',
 ];
