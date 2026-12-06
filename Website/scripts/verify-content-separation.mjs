@@ -79,6 +79,7 @@ function routeExists(route) {
 const publishedRoutes = [
   'docs/about/overview',
   'docs/development-guidelines/website-management',
+  'docs/development-guidelines/documentation-guidelines',
   'workspace-docs/development-guidelines/documentation-guidelines',
   'workspace-docs/development-guidelines/document-content-guidance',
   'workspace-docs/development-guidelines/technical-policies/ai-collaboration-policy',
@@ -99,9 +100,24 @@ const workspaceRouteTitles = new Map([
   ['workspace-docs/development-guidelines/technical-policies/review-process-guidelines', 'Review Workflow'],
 ]);
 
+const legacyRedirectTargets = new Map([
+  ['docs/development-guidelines/documentation-guidelines', '/workspace-docs/development-guidelines/documentation-guidelines/'],
+]);
+
 for (const route of publishedRoutes) {
   if (!routeExists(route)) {
     throw new Error(`Expected published route was not generated: /${route}`);
+  }
+  const redirectTarget = legacyRedirectTargets.get(route);
+  if (redirectTarget) {
+    const routePath = path.join(buildRoot, ...route.split('/'));
+    const htmlPath = existsSync(path.join(routePath, 'index.html'))
+      ? path.join(routePath, 'index.html')
+      : `${routePath}.html`;
+    const html = readFileSync(htmlPath, 'utf8');
+    if (!html.includes(redirectTarget) || !html.includes('canonical') || /ページが見つかりません|Page Not Found|Page not found/i.test(html)) {
+      throw new Error(`Legacy route redirect is incomplete: /${route} -> ${redirectTarget}`);
+    }
   }
   const expectedTitle = workspaceRouteTitles.get(route);
   if (expectedTitle) {
