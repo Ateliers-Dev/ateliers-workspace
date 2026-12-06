@@ -80,6 +80,12 @@ const publishedRoutes = [
   'docs/about/overview',
   'docs/development-guidelines/website-management',
   'docs/development-guidelines/documentation-guidelines',
+  'docs/development-guidelines/document-content-guidance',
+  'docs/development-guidelines/technical-policies/continuous-improvement-guidelines',
+  'docs/development-guidelines/technical-policies/ai-collaboration-policy',
+  'docs/development-guidelines/technical-policies/quality-guidelines',
+  'docs/development-guidelines/technical-policies/review-process-guidelines',
+  'docs/development-guidelines/technical-policies/development-process-guidelines',
   'workspace-docs/development-guidelines/documentation-guidelines',
   'workspace-docs/development-guidelines/document-content-guidance',
   'workspace-docs/development-guidelines/technical-policies/ai-collaboration-policy',
@@ -102,6 +108,12 @@ const workspaceRouteTitles = new Map([
 
 const legacyRedirectTargets = new Map([
   ['docs/development-guidelines/documentation-guidelines', '/workspace-docs/development-guidelines/documentation-guidelines/'],
+  ['docs/development-guidelines/document-content-guidance', '/workspace-docs/development-guidelines/references/document-content-guidance'],
+  ['docs/development-guidelines/technical-policies/continuous-improvement-guidelines', '/workspace-docs/development-guidelines/policies/continuous-improvement-policy'],
+  ['docs/development-guidelines/technical-policies/ai-collaboration-policy', '/workspace-docs/development-guidelines/policies/ai-collaboration-policy'],
+  ['docs/development-guidelines/technical-policies/quality-guidelines', '/workspace-docs/development-guidelines/policies/review-quality-policy'],
+  ['docs/development-guidelines/technical-policies/review-process-guidelines', '/workspace-docs/development-guidelines/workflows/review-workflow'],
+  ['docs/development-guidelines/technical-policies/development-process-guidelines', '/workspace-docs/development-guidelines/workflows/implementation-workflow'],
 ]);
 
 for (const route of publishedRoutes) {
