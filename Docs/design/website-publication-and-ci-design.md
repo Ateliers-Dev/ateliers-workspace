@@ -8,7 +8,7 @@
 
 Ateliers共通の編集正本はWorkspace `Docs/`、Website固有の公開説明・事例・ブランド・サイト運営情報は `Website/content/` です。WebsiteのGit管理、Docusaurusでのroute生成、機密性は別々に判断します。公開Repository内にあることだけでWebsiteへ掲載しません。
 
-WebsiteはDocusaurus 3.10.2 classic presetのdocs pluginを一つ維持し、`path: 'content'` でWebsite公開contentを基点にします。`include` は公開contentのMarkdown/MDXと `../../Docs/...` として相対指定した選択済みWorkspace文書だけに限定します。Workspace文書には既存routeの `slug` と安定したsidebar IDを明示し、`Website/docs/`、README、他のDocsは対象外です。repo rootをdocs pathにする案は実buildで失敗しました。Docusaurusのdocs root内にblog等の別Markdownソースを置く構成はMDX loader同士を混在できない未対応ケースとして報告されているため採用しません（[Docusaurus issue #11607](https://github.com/meta/docusaurus/issues/11607)）。
+WebsiteはDocusaurus 3.10.2 classic presetのdocs pluginを一つ維持し、`path: '..'` でWorkspace repository rootを基点にします。`include` は `Website/content/**/*.{md,mdx}` と選択済み `Docs/...` 文書だけに限定し、Website内のstarter blogや `Website/docs/`、README、他のDocsを入力にしません。Workspace文書には既存routeの `slug` と `Docs/...` 形式のsidebar IDを付けます。初期root includeは `Website/blog/` の別MarkdownソースをDocusaurusが重ねて処理してMDX loader errorになりました。Website contentをplugin rootにした代案は、outside-root Docs routesの静的生成でDocItem解決に失敗しました。allowlistを厳密化したrepo root設計で両者を避け、PR buildで再検証しています。関連するDocusaurusの未対応ケースは [issue #11607](https://github.com/meta/docusaurus/issues/11607) に記録されています。
 
 | 旧Website公開path | 編集正本 | 公開route | 扱い |
 | --- | --- | --- | --- |
