@@ -1,5 +1,5 @@
 ---
-slug: /docs/development-guidelines/technical-policies/continuous-improvement-guidelines
+slug: /development-guidelines/technical-policies/continuous-improvement-guidelines
 ---
 
 # 継続的改善方針

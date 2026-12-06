@@ -81,17 +81,103 @@ const publishedRoutes = [
   'docs/development-guidelines/website-management',
   'docs/development-guidelines/documentation-guidelines',
   'docs/development-guidelines/document-content-guidance',
-  'docs/development-guidelines/technical-policies/ai-collaboration-policy',
   'docs/development-guidelines/technical-policies/continuous-improvement-guidelines',
-  'docs/development-guidelines/technical-policies/development-process-guidelines',
+  'docs/development-guidelines/technical-policies/ai-collaboration-policy',
   'docs/development-guidelines/technical-policies/quality-guidelines',
   'docs/development-guidelines/technical-policies/review-process-guidelines',
+  'docs/development-guidelines/technical-policies/development-process-guidelines',
+  'workspace-docs/development-guidelines/documentation-guidelines',
+  'workspace-docs/development-guidelines/document-content-guidance',
+  'workspace-docs/development-guidelines/technical-policies/ai-collaboration-policy',
+  'workspace-docs/development-guidelines/technical-policies/continuous-improvement-guidelines',
+  'workspace-docs/development-guidelines/technical-policies/development-process-guidelines',
+  'workspace-docs/development-guidelines/technical-policies/quality-guidelines',
+  'workspace-docs/development-guidelines/technical-policies/review-process-guidelines',
   'docs/intro',
 ];
+
+const workspaceRouteTitles = new Map([
+  ['workspace-docs/development-guidelines/documentation-guidelines', '文書設計原則'],
+  ['workspace-docs/development-guidelines/technical-policies/ai-collaboration-policy', 'AI 協働方針'],
+  ['workspace-docs/development-guidelines/technical-policies/continuous-improvement-guidelines', '継続的改善方針'],
+  ['workspace-docs/development-guidelines/technical-policies/quality-guidelines', 'レビュー品質方針'],
+  ['workspace-docs/development-guidelines/document-content-guidance', '文書内容ガイダンス'],
+  ['workspace-docs/development-guidelines/technical-policies/development-process-guidelines', 'Implementation Workflow'],
+  ['workspace-docs/development-guidelines/technical-policies/review-process-guidelines', 'Review Workflow'],
+]);
+
+const legacyRedirectTargets = new Map([
+  ['docs/development-guidelines/documentation-guidelines', '/workspace-docs/development-guidelines/documentation-guidelines/'],
+  ['docs/development-guidelines/document-content-guidance', '/workspace-docs/development-guidelines/document-content-guidance/'],
+  ['docs/development-guidelines/technical-policies/continuous-improvement-guidelines', '/workspace-docs/development-guidelines/technical-policies/continuous-improvement-guidelines/'],
+  ['docs/development-guidelines/technical-policies/ai-collaboration-policy', '/workspace-docs/development-guidelines/technical-policies/ai-collaboration-policy/'],
+  ['docs/development-guidelines/technical-policies/quality-guidelines', '/workspace-docs/development-guidelines/technical-policies/quality-guidelines/'],
+  ['docs/development-guidelines/technical-policies/review-process-guidelines', '/workspace-docs/development-guidelines/technical-policies/review-process-guidelines/'],
+  ['docs/development-guidelines/technical-policies/development-process-guidelines', '/workspace-docs/development-guidelines/technical-policies/development-process-guidelines/'],
+]);
 
 for (const route of publishedRoutes) {
   if (!routeExists(route)) {
     throw new Error(`Expected published route was not generated: /${route}`);
+  }
+  const redirectTarget = legacyRedirectTargets.get(route);
+  if (redirectTarget) {
+    const routePath = path.join(buildRoot, ...route.split('/'));
+    const htmlPath = existsSync(path.join(routePath, 'index.html'))
+      ? path.join(routePath, 'index.html')
+      : `${routePath}.html`;
+    const html = readFileSync(htmlPath, 'utf8');
+    const canonicalTag = html.match(/<link\b[^>]*>/gi)?.find((tag) => /\brel=["']?canonical["']?/i.test(tag));
+    const canonicalHref = canonicalTag?.match(/\bhref=["']?([^"'\s>]+)["']?/i)?.[1];
+    const robotsTag = html.match(/<meta\b[^>]*>/gi)?.find((tag) => /\bname=["']?robots["']?/i.test(tag));
+    const robotsContent = robotsTag?.match(/\bcontent=["']?([^"'\s/>]+)["']?/i)?.[1];
+    const hasNoIndex = robotsContent?.toLowerCase().split(/\s+/).includes('noindex') ?? false;
+    const expectedCanonical = `https://ateliers.dev${redirectTarget}`;
+    if (
+      canonicalHref !== expectedCanonical ||
+      !hasNoIndex ||
+      !html.includes(redirectTarget) ||
+      /ページが見つかりません|Page Not Found|Page not found/i.test(html)
+    ) {
+      throw new Error(`Legacy route redirect is incomplete: /${route}; expectedCanonical=${expectedCanonical}; canonical=${canonicalHref ?? '(missing)'}; robots=${robotsContent ?? '(missing)'}; noindex=${hasNoIndex}; metadata=${html.match(/<(?:link|meta)\b[^>]*(?:canonical|robots)[^>]*>/gi)?.join(' | ') ?? '(none)'}`);
+    }
+  }
+  const expectedTitle = workspaceRouteTitles.get(route);
+  if (expectedTitle) {
+    const routePath = path.join(buildRoot, ...route.split('/'));
+    const htmlPath = existsSync(path.join(routePath, 'index.html'))
+      ? path.join(routePath, 'index.html')
+      : `${routePath}.html`;
+    const html = readFileSync(htmlPath, 'utf8');
+    if (!html.includes(expectedTitle) || /ページが見つかりません|Page Not Found|Page not found/i.test(html)) {
+      const pageTitle = html.match(/<title[^>]*>(.*?)<\/title>/s)?.[1] ?? '(missing)';
+      const pageHeading = html.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1]?.replace(/<[^>]+>/g, '').trim() ?? '(missing)';
+      const hasNotFoundMarker = /ページが見つかりません|Page Not Found|Page not found/i.test(html);
+      throw new Error(`Published route SSR mismatch: /${route}; expected=${expectedTitle}; title=${pageTitle}; h1=${pageHeading}; notFound=${hasNotFoundMarker}`);
+    }
+  }
+}
+
+const sitemapPath = path.join(buildRoot, 'sitemap.xml');
+if (!existsSync(sitemapPath)) {
+  throw new Error('The Website sitemap is missing.');
+}
+const sitemap = readFileSync(sitemapPath, 'utf8');
+const sitemapPaths = new Set(
+  sitemap.split('<loc>').slice(1).map((entry) => {
+    const pathname = new URL(entry.split('</loc>')[0]).pathname;
+    return pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  }),
+);
+
+for (const route of workspaceRouteTitles.keys()) {
+  if (!sitemapPaths.has(`/${route}`)) {
+    throw new Error(`Canonical Workspace Docs route is missing from the sitemap: /${route}`);
+  }
+}
+for (const route of legacyRedirectTargets.keys()) {
+  if (sitemapPaths.has(`/${route}`)) {
+    throw new Error(`Legacy redirect route must not be listed as canonical in the sitemap: /${route}`);
   }
 }
 
