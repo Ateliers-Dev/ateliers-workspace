@@ -51,7 +51,7 @@ Workspace DocsをWebsiteへ直接接続する変更は、公開移行後の別�
 
 ### 初期統合の実装結果（2026-12-06）
 
-内容所有者と合意した責務・公開範囲に基づき、classic presetのdocs pluginを1つのまま維持し、`path: '..'`、`routeBasePath: 'docs'`、Website公開Markdownと選択済みDocsファイルの明示allowlistを実装しました。Website固有ページとActivity Log原本はWebsite側に維持し、同一責務の6つの公開コピーをallowlistから除き、Docs正本へ既存slugを割り当てました。`Website/docs/`、Docs README、未選択Docsはroute入力にしません。
+内容所有者と合意した責務・公開範囲に基づき、classic presetのdocs pluginを1つのまま維持し、`path: 'content'`、`routeBasePath: 'docs'`、選択したWorkspace Docsを相対includeするallowlistを実装しています。最初の `path: '..'` 案はPR buildでMDX compilationが失敗しました。Docusaurusのdocs root配下に別コンテンツpluginのMarkdownソースが重なる構成に関する[未解決issue #11607](https://github.com/meta/docusaurus/issues/11607)とbuild結果を照合し、Website/contentをplugin rootに保つ設計へ修正しました。Website固有ページとActivity Log原本はWebsite側に維持し、同一責務の6つの公開コピーを除き、Docs正本へ既存slugとsidebar IDを割り当てます。`Website/docs/`、Docs README、未選択Docsはroute入力にしません。
 
 実際の公開・CI確認、対応する旧path→正本・公開route、保留した候補、Actionの選定とWorkflow図は[Website公開・CI設計](website-publication-and-ci-design.md)に記録します。Branch保護設定を変更せず、CI実行の成功と、GitHub側で必須checkが強制される設定を区別します。
 

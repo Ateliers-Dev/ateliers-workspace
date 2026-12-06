@@ -1,5 +1,6 @@
 ---
 slug: /development-guidelines/technical-policies/quality-guidelines
+id: Docs/policies/review-quality-policy
 ---
 
 # レビュー品質方針
@@ -55,4 +56,4 @@ Ateliers Websiteの品質方針が用いる成果物の目的（Sample、Experim
 
 再レビューは、変更範囲と残る判断事項を確かめる目的で行います。対象を確認したら、根拠付きの結論を返し、未解決・未検証事項を示します。新しい根拠なしに同じ論点を無期限に反復しません。終了の具体条件とレビュー回数は各作業の合意済み計画・規約に従い、この方針が固定回数を追加しません。
 
-レビューの受渡し手順は[Review Workflow](../workflows/review-workflow.md)、実装の計画・完了判定は[Implementation Workflow](../workflows/implementation-workflow.md)、任意のNon-Block評価は[専用Workflow](../workflows/non-block-assessment-workflow.md)を参照します。公開Websiteは表示・紹介層です。共有内容の編集正本は本Workspace Docsに置き、Websiteの参照・二重管理の整理はその工程で個別資料と利用状態を照合します。
+レビューの受渡し手順は[Review Workflow](../workflows/review-workflow.md)、実装の計画・完了判定は[Implementation Workflow](../workflows/implementation-workflow.md)、任意のNon-Block評価は[専用Workflow](https://github.com/Ateliers-Dev/ateliers-workspace/blob/main/Docs/workflows/non-block-assessment-workflow.md)を参照します。公開Websiteは表示・紹介層です。共有内容の編集正本は本Workspace Docsに置き、Websiteの参照・二重管理の整理はその工程で個別資料と利用状態を照合します。

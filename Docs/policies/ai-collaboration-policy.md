@@ -1,5 +1,6 @@
 ---
 slug: /development-guidelines/technical-policies/ai-collaboration-policy
+id: Docs/policies/ai-collaboration-policy
 ---
 
 # AI 協働方針
