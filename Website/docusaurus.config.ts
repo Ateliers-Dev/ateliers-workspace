@@ -36,7 +36,7 @@ const config: Config = {
     },
   ],
 
-  onBrokenLinks: 'warn',
+  onBrokenLinks: 'throw',
   markdown: {
     mermaid: true,
   },
@@ -57,6 +57,17 @@ const config: Config = {
           ],
           sidebarPath: './sidebars.ts',
           editUrl: ({docPath}) => `https://github.com/Ateliers-Dev/ateliers-workspace/edit/main/${docPath}`,
+        },
+        sitemap: {
+          ignorePatterns: [
+            'https://ateliers.dev/docs/development-guidelines/documentation-guidelines',
+            'https://ateliers.dev/docs/development-guidelines/document-content-guidance',
+            'https://ateliers.dev/docs/development-guidelines/technical-policies/development-process-guidelines',
+            'https://ateliers.dev/docs/development-guidelines/technical-policies/review-process-guidelines',
+            'https://ateliers.dev/docs/development-guidelines/technical-policies/quality-guidelines',
+            'https://ateliers.dev/docs/development-guidelines/technical-policies/ai-collaboration-policy',
+            'https://ateliers.dev/docs/development-guidelines/technical-policies/continuous-improvement-guidelines',
+          ],
         },
         blog: false,
         theme: {
