@@ -1,4 +1,5 @@
 ---
+slug: /development-guidelines/technical-policies/gitlab-flow-quality-gates
 title: GitLab Flow 品質ゲート方針
 sidebar_label: GitLab Flow 品質ゲート
 sidebar_position: 6
@@ -10,7 +11,7 @@ sidebar_position: 6
 > 更新日: 2026-11-22
 > 作成者: Codex
 
-この方針は、Ateliers-Dev が採用する GitLab Flow 環境ブランチ型において、開発統合からリリースまでの品質ゲートを配置する基準を定めます。レビュー工程の共通責務は[レビュー工程と品質判定の共通方針](./review-process-guidelines.md)、方式選択は[ブランチ戦略ガイドライン](./branch-strategy-guidelines.md)を参照します。
+この方針は、Ateliers-Dev が採用する GitLab Flow 環境ブランチ型において、開発統合からリリースまでの品質ゲートを配置する基準を定めます。レビュー工程の共通責務は[レビュー工程のWorkflow](/docs/development-guidelines/technical-policies/review-process-guidelines)、方式選択は[ブランチ戦略ガイドライン](./branch-strategy-guidelines.md)を参照します。
 
 ## 基本モデル
 
@@ -54,7 +55,7 @@ main と production への変更は Pull Request を通じて統合します。�
 
 ## 外部依存と未実施の検証
 
-開発レビューでは、外部CLI、ライブラリ、OS、実行基盤の内部品質を無制限に監査しません。開発側の責務は、公開契約に従った呼び出し、設定・権限・入力の選択、結果処理、要求された安全な失敗です。依存先が公開仕様どおりに動くことを前提にできる範囲は、[レビュー方針](./review-process-guidelines.md)に従います。
+開発レビューでは、外部CLI、ライブラリ、OS、実行基盤の内部品質を無制限に監査しません。開発側の責務は、公開契約に従った呼び出し、設定・権限・入力の選択、結果処理、要求された安全な失敗です。依存先が公開仕様どおりに動くことを前提にできる範囲は、[レビュー品質方針](/docs/development-guidelines/technical-policies/quality-guidelines)に従います。
 
 結合・実環境試験が必要かどうかは、Review Planning で目的・リスク・完了条件に照らして事前に決めます。環境制約で実施できない場合は、対象環境、試行、観測結果、未実施の確認、再開条件を記録します。単体テストや通常CIの結果を、未実施の結合・E2E試験の証拠として扱いません。未実施が必須条件に関係する場合はゲートを通過させず、関係しない場合も不確実性を明示します。
 
@@ -85,9 +86,9 @@ GitHub Actions 等のCI/CDでは、イベントとブランチの対応を品質
 
 ## 参照
 
-- [レビュー工程と品質判定の共通方針](./review-process-guidelines.md)
+- [レビュー工程のWorkflow](/docs/development-guidelines/technical-policies/review-process-guidelines)
 - [ブランチ戦略ガイドライン](./branch-strategy-guidelines.md)
-- [品質ガイドライン](./quality-guidelines.md)
-- [開発プロセスガイドライン](./development-process-guidelines.md)
+- [レビュー品質方針](/docs/development-guidelines/technical-policies/quality-guidelines)
+- [実装Workflow](/docs/development-guidelines/technical-policies/development-process-guidelines)
 - [GitLab Docs: Branching strategies](https://docs.gitlab.com/user/project/repository/branches/strategies/)
 - [GitLab: What is GitLab Flow?](https://about.gitlab.com/topics/version-control/what-is-gitlab-flow/)

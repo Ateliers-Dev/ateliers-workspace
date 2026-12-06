@@ -1,4 +1,5 @@
 ---
+slug: /development-guidelines/technical-policies/windows-local-app-data/overview
 title: Windows ローカルデータ管理の概要
 sidebar_label: 概要と調査結果
 sidebar_position: 1

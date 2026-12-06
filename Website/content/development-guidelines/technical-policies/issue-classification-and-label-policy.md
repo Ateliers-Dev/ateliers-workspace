@@ -1,4 +1,5 @@
 ---
+slug: /development-guidelines/technical-policies/issue-classification-and-label-policy
 title: Issue Type と共通ラベル
 description: Ateliers-Dev の Issue Type と共通ラベルの運用方針を定めます。
 ---

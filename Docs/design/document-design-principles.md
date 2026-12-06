@@ -1,3 +1,7 @@
+---
+slug: /docs/development-guidelines/documentation-guidelines
+---
+
 # 文書設計原則
 
 > 作成日: 2026-12-06 JST  

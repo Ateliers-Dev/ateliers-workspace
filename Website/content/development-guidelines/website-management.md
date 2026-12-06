@@ -1,3 +1,7 @@
+---
+slug: /development-guidelines/website-management
+---
+
 # Website Management
 
 > 作成日: 2026-11-13

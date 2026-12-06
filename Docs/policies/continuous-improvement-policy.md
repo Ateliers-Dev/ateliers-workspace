@@ -1,3 +1,7 @@
+---
+slug: /docs/development-guidelines/technical-policies/continuous-improvement-guidelines
+---
+
 # 継続的改善方針
 
 > 作成日: 2026-12-06 JST  

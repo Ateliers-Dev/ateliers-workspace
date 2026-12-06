@@ -1,3 +1,7 @@
+---
+slug: /docs/development-guidelines/document-content-guidance
+---
+
 # 文書内容ガイダンス
 
 > 作成日: 2026-12-06 JST  

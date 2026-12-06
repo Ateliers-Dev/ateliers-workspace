@@ -51,14 +51,41 @@ const config: Config = {
       {
         docs: {
           path: 'content',
+          routeBasePath: 'docs',
+          include: [
+            '**/*.{md,mdx}',
+          ],
           sidebarPath: './sidebars.ts',
-          editUrl: 'https://github.com/Ateliers-Dev/ateliers-website/edit/main/',
+          editUrl: ({docPath}) => `https://github.com/Ateliers-Dev/ateliers-workspace/edit/main/${docPath}`,
         },
         blog: false,
         theme: {
           customCss: './src/css/custom.css',
         },
       } satisfies Preset.Options,
+    ],
+  ],
+
+  plugins: [
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'workspaceDocs',
+        path: '../Docs',
+        routeBasePath: '/',
+        tagsBasePath: 'workspace-tags',
+        include: [
+          'design/document-design-principles.md',
+          'policies/ai-collaboration-policy.md',
+          'policies/continuous-improvement-policy.md',
+          'policies/review-quality-policy.md',
+          'references/document-content-guidance.md',
+          'workflows/implementation-workflow.md',
+          'workflows/review-workflow.md',
+        ],
+        sidebarPath: './workspace-docs-sidebars.ts',
+        editUrl: 'https://github.com/Ateliers-Dev/ateliers-workspace/edit/main/Docs/',
+      },
     ],
   ],
 
@@ -85,6 +112,13 @@ const config: Config = {
           type: 'docSidebar',
           sidebarId: 'developmentGuidelinesSidebar',
           label: 'Development Guidelines',
+          position: 'left',
+        },
+        {
+          type: 'docSidebar',
+          docsPluginId: 'workspaceDocs',
+          sidebarId: 'workspaceDocsSidebar',
+          label: 'Workspace 共通基準',
           position: 'left',
         },
         {

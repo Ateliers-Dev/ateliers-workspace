@@ -1,4 +1,5 @@
 ---
+slug: /development-guidelines/technical-policies/windows-local-app-data/records-and-audit
 title: Windows ローカル実行記録と監査データ
 sidebar_label: 実行記録と監査データ
 sidebar_position: 4

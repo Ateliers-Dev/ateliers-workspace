@@ -1,4 +1,5 @@
 ---
+slug: /development-guidelines/technical-policies/windows-local-app-data/sqlite-reference/storage-and-naming
 title: Windows ローカル SQLite の配置・識別・命名
 sidebar_label: 配置・安定 ID・命名
 sidebar_position: 1

@@ -1,4 +1,5 @@
 ---
+slug: /development-guidelines/technical-policies/templates/fictional-ai-orchestrator-example
 title: 記入例：AI オーケストレーター（架空）
 sidebar_label: AI オーケストレーター（架空）
 sidebar_position: 3

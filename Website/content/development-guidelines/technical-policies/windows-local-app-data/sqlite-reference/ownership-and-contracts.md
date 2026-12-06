@@ -1,4 +1,5 @@
 ---
+slug: /development-guidelines/technical-policies/windows-local-app-data/sqlite-reference/ownership-and-contracts
 title: SQLite データ所有権と共有契約
 sidebar_label: データ所有権と共有契約
 sidebar_position: 2

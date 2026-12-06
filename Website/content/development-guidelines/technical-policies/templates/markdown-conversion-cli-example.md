@@ -1,4 +1,5 @@
 ---
+slug: /development-guidelines/technical-policies/templates/markdown-conversion-cli-example
 title: 記入例：Markdown 変換 CLI の MVP
 sidebar_label: Markdown 変換 CLI
 sidebar_position: 2
