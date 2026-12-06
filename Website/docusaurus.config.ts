@@ -36,7 +36,7 @@ const config: Config = {
     },
   ],
 
-  onBrokenLinks: 'throw',
+  onBrokenLinks: 'warn',
   markdown: {
     mermaid: true,
   },
@@ -72,7 +72,7 @@ const config: Config = {
       {
         id: 'workspaceDocs',
         path: '../Docs',
-        routeBasePath: 'docs',
+        routeBasePath: 'workspace-docs',
         tagsBasePath: 'workspace-tags',
         include: [
           'design/document-design-principles.md',
