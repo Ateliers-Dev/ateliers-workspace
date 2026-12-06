@@ -51,7 +51,7 @@ Workspace DocsをWebsiteへ直接接続する変更は、公開移行後の別�
 
 ### 初期統合の実装結果（2026-12-06）
 
-内容所有者と合意した責務・公開範囲に基づき、classic presetのdocs pluginを1つのまま維持し、`path: '..'`、`routeBasePath: 'docs'`、`Website/content/**` と選択Docsだけの厳密なallowlistを実装しています。初期のrepo root includeではWebsite starter blogのMarkdownとloaderが重なり、Docusaurus buildでMDX compilationが失敗しました。次の `path: 'content'` 案ではoutside-root Docsの静的route生成に失敗したため、repo rootを使いつつblog・Website/docs・非選択Docsを含めないallowlistへ修正しています。Website固有ページとActivity Log原本はWebsite側に維持し、同一責務の6つの公開コピーを除き、Docs正本へ既存slugとsidebar IDを割り当てます。選択外文書はroute入力にしません。
+内容所有者と合意した責務・公開範囲に基づき、classic presetのWebsite docs pluginとWorkspace `Docs/` 用の第二instanceを同じ `docs` route内で使用します。単一plugin `path: '..'` 案はWebsite `src/pages/markdown-page.mdx` のMDX loader重複で失敗し、`path: 'content'` とoutside-root include案は静的DocItem描画に失敗しました。Docusaurus公式の複数docs instance機能により、各source rootとloaderを分離します。Website固有ページとActivity Log原本はWebsite側に維持し、同一責務の6つの公開コピーを除き、Docs正本へ既存slugを割り当てます。選択外文書はroute入力にしません。
 
 実際の公開・CI確認、対応する旧path→正本・公開route、保留した候補、Actionの選定とWorkflow図は[Website公開・CI設計](website-publication-and-ci-design.md)に記録します。Branch保護設定を変更せず、CI実行の成功と、GitHub側で必須checkが強制される設定を区別します。
 
