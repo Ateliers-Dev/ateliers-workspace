@@ -12,7 +12,7 @@
 
 ## 既存カテゴリーと選び方
 
-Website Managementが定める現行の主なカテゴリーは、読者が求める情報に応じて選びます。
+[Website Management](../../Website/content/development-guidelines/website-management.md)が定める現行の主なカテゴリーは、その意味と現行ページを確かめ、読者が求める情報に応じて選びます。
 
 - **Development Guidelines**: 複数Projectで使える開発方針、規約、技術上の基準を探す読者向けです。Website ManagementやAI協働方針のように、適用範囲が組織共通の内容が候補です。特定Projectだけの構成・実験結果は、名称に「guideline」があるだけでここへ置きません。
 - **Project Knowledge**: 特定Projectの設計、技術検証、運用上の知識を探す開発者・協力者向けです。NuGet配布基盤のPoCや利用ガイドのように、特定の技術・Projectに関する情報が候補です。製品利用者向けの導入情報が主目的ならProductsとの違いを確認します。
