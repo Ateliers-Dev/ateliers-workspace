@@ -31,7 +31,7 @@ const publishedDocs = [
 for (const source of publishedDocs) {
   const file = path.join(workspaceRoot, 'Docs', source);
   if (!existsSync(file)) throw new Error(`A Workspace Docs source was removed: ${source}`);
-  if (/^---\s*\n?\nslug:/m.test(readFileSync(file, 'utf8'))) {
+  if (/^---\s*\r?\nslug:/m.test(readFileSync(file, 'utf8'))) {
     throw new Error(`A Website route slug remains in the Workspace Docs source: ${source}`);
   }
 }
