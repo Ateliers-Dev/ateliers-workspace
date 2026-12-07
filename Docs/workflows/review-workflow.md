@@ -1,6 +1,3 @@
----
-slug: /development-guidelines/technical-policies/review-process-guidelines
----
 
 # Review Workflow
 

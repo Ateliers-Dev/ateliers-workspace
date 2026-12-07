@@ -1,6 +1,3 @@
----
-slug: /development-guidelines/document-content-guidance
----
 
 # 文書内容ガイダンス
 

@@ -1,30 +1,32 @@
 # Website公開・CI設計
 
 > 作成日: 2026-12-06 JST  
-> 更新日: 2026-12-06 JST  
+> 更新日: 2026-12-08 JST
 > 作成者: Codex
 
 ## 所有と公開の境界
 
 Ateliers共通の編集正本はWorkspace `Docs/`、Website固有の公開説明・事例・ブランド・サイト運営情報は `Website/content/` です。WebsiteのGit管理、Docusaurusでのroute生成、機密性は別々に判断します。公開Repository内にあることだけでWebsiteへ掲載しません。
 
-WebsiteはDocusaurus 3.10.2 classic presetのWebsite content docs pluginを維持し、Workspace `Docs/` には `workspaceDocs` plugin instanceを追加します。Website pluginは `path: 'content'` / `routeBasePath: 'docs'` を維持します。Workspace pluginは `path: '../Docs'`、`routeBasePath: 'workspace-docs'`、明示allowlist 7文書を使います。Workspace Docsの公開先を別route baseに分けることで、root routeがサイト全体を捕捉する構成と、Website pluginとの `/docs` route root重複を避けます。従来の `routeBasePath: '/'` はproduction SSRでDocusaurus 404を生成しました。Website content rootからoutside Docsをincludeする案はDocItemの静的描画で `undefined.id` に失敗し、単一root案はWebsite `src/pages/markdown-page.mdx` とMDX loaderが重複しました。Docusaurus公式の[複数docs instance](https://docusaurus.io/docs/docs-multi-instance)機能でsource rootを分離し、WebsiteとWorkspace Docsを直接参照します。選択外Docsはsecondary pluginの `include` にも入れません。
+現行のWebsite docs pluginは `path: 'content'` / `routeBasePath: 'docs'` でWebsite固有の公開文書だけを読みます。2026-12-08にWorkspace Docsの直接掲載を撤回し、別Docs plugin instance、allowlist、Workspace Docs sidebar、直接掲載専用の旧URL転送ページを削除しました。Workspace Docsの正本は編集正本として維持し、Website本文で必要な参照はGitHub上の正本への外部リンクにしています。
 
-| 旧Website公開path | 編集正本 | canonical route | 旧pathの扱い |
-| --- | --- | --- | --- |
-| `Website/content/development-guidelines/documentation-guidelines.md` | `Docs/design/document-design-principles.md` | `/workspace-docs/development-guidelines/documentation-guidelines` | 複製を削除。既存pathはredirect pageで維持 |
-| `Website/content/development-guidelines/technical-policies/development-process-guidelines.md` | `Docs/workflows/implementation-workflow.md` | `/workspace-docs/development-guidelines/technical-policies/development-process-guidelines` | 複製を削除。既存pathはredirect pageで維持 |
-| `Website/content/development-guidelines/technical-policies/review-process-guidelines.md` | `Docs/workflows/review-workflow.md` | `/workspace-docs/development-guidelines/technical-policies/review-process-guidelines` | 複製を削除。既存pathはredirect pageで維持 |
-| `Website/content/development-guidelines/technical-policies/quality-guidelines.md` | `Docs/policies/review-quality-policy.md` | `/workspace-docs/development-guidelines/technical-policies/quality-guidelines` | 複製を削除。既存pathはredirect pageで維持 |
-| `Website/content/development-guidelines/technical-policies/ai-collaboration-policy.md` | `Docs/policies/ai-collaboration-policy.md` | `/workspace-docs/development-guidelines/technical-policies/ai-collaboration-policy` | 複製を削除。既存pathはredirect pageで維持 |
-| `Website/content/development-guidelines/technical-policies/continuous-improvement-guidelines.md` | `Docs/policies/continuous-improvement-policy.md` | `/workspace-docs/development-guidelines/technical-policies/continuous-improvement-guidelines` | 複製を削除。既存pathはredirect pageで維持 |
-| — | `Docs/references/document-content-guidance.md` | `/workspace-docs/development-guidelines/document-content-guidance` | 既存公開pathをredirect pageで維持 |
+過去の技術検証では、Docusaurus 3.10.2のmulti-instanceでWebsite外Docsのbuildが可能でした。一方、単一root案はWebsite `src/pages/markdown-page.mdx` とMDX loaderが重複し、Website content rootからoutside Docsをincludeする案はDocItemの静的描画で `undefined.id` に失敗しました。別instanceの `routeBasePath: '/'` はproduction SSRでDocusaurus 404を生成し、専用 `workspace-docs` routeで復旧しました。これらは過去の実現可能性と不具合調査の記録であり、現行構成を説明するものではありません。将来候補のMDX partial/import、`docusaurus-plugin-includes`、ビルド前機械生成、読者向け再構成はいずれも未検証・未採用です。
 
-旧pathのredirect pageは `Website/src/pages/docs/` と共有 `WorkspaceDocsRedirect` componentから生成します。redirect pageはWorkspace Docs本文を複製せず、hydration後に正本routeへ遷移し、queryとheading fragmentを引き継ぎます。canonicalは新route、redirect pageは `noindex` とし、sitemapから旧pathを除外して正本routeを掲載します。Website sidebarはcanonical routeへ直接linkし、既存の外部linkとMarkdown参照はredirect pageを通じて利用できます。
+| 旧Website URL | 編集正本 | 現行扱い |
+| --- | --- | --- |
+| `/workspace-docs/development-guidelines/documentation-guidelines` (旧 `/docs/development-guidelines/documentation-guidelines`) | `Docs/design/document-design-principles.md` | 直接掲載routeを終了。Website概要からGitHub正本へ案内 |
+| `/workspace-docs/development-guidelines/technical-policies/development-process-guidelines` (旧 `/docs/development-guidelines/technical-policies/development-process-guidelines`) | `Docs/workflows/implementation-workflow.md` | 直接掲載routeを終了。Website内リンクはGitHub正本へ変更 |
+| `/workspace-docs/development-guidelines/technical-policies/review-process-guidelines` (旧 `/docs/development-guidelines/technical-policies/review-process-guidelines`) | `Docs/workflows/review-workflow.md` | 直接掲載routeを終了。Website内リンクはGitHub正本へ変更 |
+| `/workspace-docs/development-guidelines/technical-policies/quality-guidelines` (旧 `/docs/development-guidelines/technical-policies/quality-guidelines`) | `Docs/policies/review-quality-policy.md` | 直接掲載routeを終了。Website内リンクはGitHub正本へ変更 |
+| `/workspace-docs/development-guidelines/technical-policies/ai-collaboration-policy` (旧 `/docs/development-guidelines/technical-policies/ai-collaboration-policy`) | `Docs/policies/ai-collaboration-policy.md` | 直接掲載routeを終了。AGENTS.mdとWebsite内リンクはGitHub正本へ変更 |
+| `/workspace-docs/development-guidelines/technical-policies/continuous-improvement-guidelines` (旧 `/docs/development-guidelines/technical-policies/continuous-improvement-guidelines`) | `Docs/policies/continuous-improvement-policy.md` | 直接掲載routeを終了。Website内リンクはGitHub正本へ変更 |
+| `/workspace-docs/development-guidelines/document-content-guidance` (旧 `/docs/development-guidelines/document-content-guidance`) | `Docs/references/document-content-guidance.md` | 直接掲載routeを終了。新規redirectは設けない |
 
-`Website/content/` に残した公開Markdownには従来routeを保つ `slug` を付けています。Workspace DocsのsidebarはDocs相対IDを使います。公開URL、SSR本文、redirect target、sitemap、相対Markdown linksを別々に検証します。既存のAbout、Website運営、公開事例、Project Knowledge、保留中のbranch/Issue/visibility/Windows/SQLite資料はWebsiteの公開原文を保持します。保留中候補をWorkspace正本へ移したり、内容をリライトしたりしていません。
+表の旧pathは2026-12-08の公開buildで終了を確認する対象です。無関係なページへの機械的redirectは設けず、Website内の読者向け説明は既存の概要ページまたはGitHub上の該当正本を案内します。
 
-実装allowlistと2つのplugin instanceは `Website/docusaurus.config.ts`、Website sidebarは `Website/sidebars.ts`、Workspace Docs sidebarは `Website/workspace-docs-sidebars.ts`、旧route shimは `Website/src/pages/docs/` と `Website/src/components/WorkspaceDocsRedirect.tsx`、URL・SSR・redirect・sitemap・非掲載文書の検証は `Website/scripts/verify-content-separation.mjs` が正本です。選択外の `Docs/` と `Website/docs/` はroute化されません。allowlistは公開・秘密境界ではありません。
+`Website/content/` のWebsite固有ページには従来routeを保つ `slug` を付けます。既存のAbout、Website運営、公開事例、Project Knowledge、保留中のbranch/Issue/visibility/Windows/SQLite資料はWebsiteの公開原文を保持します。保留中候補をWorkspace正本へ移したり、内容をリライトしたりしていません。
+
+Website固有のroute、sidebar、非掲載文書の検証は `Website/docusaurus.config.ts`、`Website/sidebars.ts`、`Website/scripts/verify-content-separation.mjs` が正本です。Workspace `Docs/` と `Website/docs/` はroute化されません。Git上で読めることはWebsite掲載とは別判断です。
 
 ## CI変更検出
 

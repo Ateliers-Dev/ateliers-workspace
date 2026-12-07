@@ -1,6 +1,3 @@
----
-slug: /development-guidelines/documentation-guidelines
----
 
 # 文書設計原則
 

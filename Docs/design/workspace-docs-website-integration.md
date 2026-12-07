@@ -4,11 +4,11 @@
 > 更新日: 2026-12-06 JST  
 > 作成者: Codex
 
-> 状態: 内容所有者の承認を受けた初期統合を実装済み。実装・URL・公開対象・CIの詳細は[Website公開・CI設計](website-publication-and-ci-design.md)を参照。
+> 状態: 2026-12-08に直接掲載を撤回したため、当時の技術検討・初期実装の記録です。現行の公開境界は[Website公開・CI設計](website-publication-and-ci-design.md)を参照。
 
 ## 目的と責務
 
-Workspace Docsは、Ateliersに帰属する共有方針・実践方法の編集正本です。Ateliers Websiteは、そのうち公開する文書を表示・案内する層です。公開用コピーをWebsite内で独立編集せず、WebsiteのビルドがWorkspace Docsを直接入力として読みます。
+Workspace Docsは、Ateliersに帰属する共有方針・実践方法の編集正本です。この設計時点では、Websiteが選んだ正本を直接表示する案を検討していました。現在は直接掲載を撤回し、Website固有コンテンツから必要に応じてGitHub上の正本へ案内します。
 
 この設計が対象とするのは、`ateliers-workspace/Docs/` と同じRepositoryに配置された `Website/` です。組織規約の承認、公開対象の決定、Website固有の情報設計・表示はそれぞれの責任者と既存の手順に従います。GitHub上で読めるファイルか、Websiteのrouteから表示されるか、秘密情報かどうかは別々に判断します。
 

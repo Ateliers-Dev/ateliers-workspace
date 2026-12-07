@@ -1,6 +1,3 @@
----
-slug: /development-guidelines/technical-policies/quality-guidelines
----
 
 # レビュー品質方針
 
