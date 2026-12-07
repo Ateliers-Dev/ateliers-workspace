@@ -1,6 +1,3 @@
----
-slug: /development-guidelines/technical-policies/development-process-guidelines
----
 
 # Implementation Workflow
 

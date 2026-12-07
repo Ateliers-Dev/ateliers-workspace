@@ -13,7 +13,7 @@ sidebar_position: 5
 
 このガイドラインは、ブランチ戦略を一つの方式に固定せず、プロジェクトのリリース形態、品質ゲート、運用能力に合わせて選ぶための共通基準を示します。各プロジェクトは採用する方式と必要な調整を、プロジェクト計画や開発ルールで明示します。
 
-ブランチ戦略は品質ゲートそのものを決めるものではありません。品質ゲートの共通基準は[レビュー工程のWorkflow](/docs/development-guidelines/technical-policies/review-process-guidelines)と[レビュー品質方針](/docs/development-guidelines/technical-policies/quality-guidelines)、プロジェクトごとの具体的なゲートはそのプロジェクトの計画・運用文書で定めます。
+ブランチ戦略は品質ゲートそのものを決めるものではありません。品質ゲートの共通基準は[レビュー工程のWorkflow](https://github.com/Ateliers-Dev/ateliers-workspace/blob/main/Docs/workflows/review-workflow.md)と[レビュー品質方針](https://github.com/Ateliers-Dev/ateliers-workspace/blob/main/Docs/policies/review-quality-policy.md)、プロジェクトごとの具体的なゲートはそのプロジェクトの計画・運用文書で定めます。
 
 ## 選定の観点
 
@@ -66,9 +66,9 @@ Ateliers-Dev では、現在の共通方式として GitLab Flow の環境ブラ
 
 ## 参照
 
-- [レビュー工程のWorkflow](/docs/development-guidelines/technical-policies/review-process-guidelines)
-- [レビュー品質方針](/docs/development-guidelines/technical-policies/quality-guidelines)
-- [実装Workflow](/docs/development-guidelines/technical-policies/development-process-guidelines)
+- [レビュー工程のWorkflow](https://github.com/Ateliers-Dev/ateliers-workspace/blob/main/Docs/workflows/review-workflow.md)
+- [レビュー品質方針](https://github.com/Ateliers-Dev/ateliers-workspace/blob/main/Docs/policies/review-quality-policy.md)
+- [実装Workflow](https://github.com/Ateliers-Dev/ateliers-workspace/blob/main/Docs/workflows/implementation-workflow.md)
 - [GitLab Docs: Branching strategies](https://docs.gitlab.com/user/project/repository/branches/strategies/)
 - [GitLab: What is GitLab Flow?](https://about.gitlab.com/topics/version-control/what-is-gitlab-flow/)
 - [GitHub Docs: GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow)

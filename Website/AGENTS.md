@@ -20,9 +20,9 @@ Issue のタイトルと本文は、原則として日本語で記述します�
 ## ルートREADME
 
 リポジトリルートの README は仕様書ではなく、リポジトリの概要を簡潔に伝える文書です。初めて訪れた人にも分かる説明を優先し、長文化させません。
-Website固有の公開説明・事例・運営情報は `content/` に置き、共有方針・Workflow・Referenceの編集正本はRepository rootの `../Docs/` に置きます。Docusaurusで公開するWorkspace Docsは、合意済みallowlistから直接読み込みます。
+Website固有の公開説明・事例・運営情報は `content/` に置き、共有方針・Workflow・Referenceの編集正本はRepository rootの `../Docs/` に置きます。Workspace DocsはWebsiteのページ生成対象外とし、必要な読者向け参照にはGitHub上の正本を案内します。
 
-`docs/` はDocusaurusの生成対象外で、Website固有の内部設計・実装・運用文書を置きます。共有Docsは正本から直接route化し、同一責務のWebsiteコピーを作りません。生成対象かどうかにかかわらず、公開リポジトリへ秘密情報や非公開情報を追加しません。
+`docs/` はDocusaurusの生成対象外で、Website固有の内部設計・実装・運用文書を置きます。共有Docsは直接route化せず、同一責務のWebsiteコピーも作りません。生成対象かどうかにかかわらず、公開リポジトリへ秘密情報や非公開情報を追加しません。
 
 ## 目的
 
@@ -58,7 +58,7 @@ AI エージェントが、これらの方針を独自に再定義してはい�
 
 ## ドキュメント索引
 
-文書の配置と主な参照先を確認する場合は、[Website docs/README.md](docs/README.md) と[Workspace Docs/README.md](../Docs/README.md)を参照してください。Workspace DocsのWebsite掲載範囲・routeは[Website公開・CI設計](../Docs/design/website-publication-and-ci-design.md)を確認します。索引は案内であり、方針や仕様の原本ではありません。
+文書の配置と主な参照先を確認する場合は、[Website docs/README.md](docs/README.md) と[Workspace Docs/README.md](../Docs/README.md)を参照してください。Website固有の掲載範囲と、Workspace Docsの直接掲載を撤回した経緯は[Website公開・CI設計](../Docs/design/website-publication-and-ci-design.md)を確認します。索引は案内であり、方針や仕様の原本ではありません。
 
 ## 文書の粒度
 
@@ -85,7 +85,7 @@ AI エージェントが、これらの方針を独自に再定義してはい�
 
 サイトに掲載する文書は、Website Management の分類と対象読者に従って配置してください。
 
-- Ateliers共通の編集正本はWorkspace `../Docs/` です。Websiteで公開する選択文書はDocusaurus pluginのallowlistから直接読み込みます。
+- Ateliers共通の編集正本はWorkspace `../Docs/` です。Websiteから参照する必要がある場合は、GitHub上の正本を外部リンクします。
 - Website固有の公開説明・事例・運営情報は `content/development-guidelines/` など適切なWebsiteカテゴリに置きます。
 - Web 公開する Ateliers-Dev の活動概要やメンバー紹介は `content/about/` に置きます。
 - Web 公開する共通の開発計画テンプレートや記入例は `content/development-guidelines/technical-policies/templates/` に置きます。
@@ -237,7 +237,7 @@ Git および Pull Request の操作は、リポジトリで定められた運�
 
 Ateliers の AI エージェントは、以下の協働方針を尊重します。
 
-https://ateliers.dev/docs/development-guidelines/technical-policies/ai-collaboration-policy
+https://github.com/Ateliers-Dev/ateliers-workspace/blob/main/Docs/policies/ai-collaboration-policy.md
 
 基本原則：
 

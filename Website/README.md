@@ -4,9 +4,9 @@ This website is built using [Docusaurus](https://docusaurus.io/), a modern stati
 
 ## Content and development documents
 
-Store Website-specific Markdown and MDX pages in `content/`. Shared Ateliers documents remain authored in the repository-root `../Docs/`; Docusaurus reads only the explicitly selected documents there and keeps the existing `/docs/...` URL scheme.
+Store Website-specific Markdown and MDX pages in `content/`. Shared Ateliers documents remain authored in the repository-root `../Docs/`. Website pages link to those GitHub sources when a reader needs them; Docusaurus publishes only Website-owned `content/`.
 
-Use `docs/` for Website-specific internal design, implementation, and operations documents. The docs plugin does not read from `docs/`. `../Docs/` remains the shared Workspace source of truth; the allowlist and route mapping are listed in [the publication and CI design](../Docs/design/website-publication-and-ci-design.md). The allowlist is not a confidentiality boundary, so no directory in this public repository may contain secrets or confidential information.
+Use `docs/` for Website-specific internal design, implementation, and operations documents. The docs plugin does not read from `docs/`. `../Docs/` remains the shared Workspace source of truth. The publication and CI design records the current boundary and historical direct-publication experiment. No directory in this public repository may contain secrets or confidential information.
 
 See [AGENTS.md](AGENTS.md) for the repository conventions and [docs/README.md](docs/README.md) for the internal document index.
 
