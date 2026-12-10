@@ -42,6 +42,6 @@
 
 ## 既存自動運用
 
-`.github/workflows/deploy.yml` はPRとmain pushで動作します。`Website/**` の変更ではnpm install、Docusaurus build、content separation検査、route smoke testを行い、main pushで設定に応じてPagesへdeployします。変更せず維持します。
+`.github/workflows/deploy.yml` はPRとmain pushで動作します。`Website/**` または `Docs/**` の変更ではnpm install、Docusaurus build、content separation検査、route smoke testを行い、main pushで設定に応じてPagesへdeployします。変更せず維持します。
 
 このRepositoryにはActivity Log自動更新Workflowはありません。
