@@ -1,7 +1,7 @@
 # Main Branch Change Workflow
 
 > 作成日: 2026-12-10 JST  
-> 更新日: 2026-12-10 JST  
+> 更新日: 2026-12-11 JST  
 > 作成者: Codex
 
 ## 適用する変更経路
@@ -38,10 +38,21 @@
 - `Yuu503` のRepository permissionは`admin`
 - Branch protection APIは接続アプリの権限不足で読み取れず、別途重複するbranch protectionの有無は未確認
 
-変更後の期待状態は、別々のPR-policy RulesetとSafety Rulesetです。PR-policyだけがUser `Yuu503` にbypassを認め、Safety Rulesetはbypassなしでdeletionとnon-fast-forwardを禁止します。Rulesetの画面反映後にIDと実効設定を再記録します。
+変更前の画面記録時点では最終設定は未反映でした。以下に2026-12-11 JSTの確定状態を記録します。
 
 ## 既存自動運用
 
 `.github/workflows/deploy.yml` はPRとmain pushで動作します。`Website/**` または `Docs/**` の変更ではnpm install、Docusaurus build、content separation検査、route smoke testを行い、main pushで設定に応じてPagesへdeployします。変更せず維持します。
 
 このRepositoryにはActivity Log自動更新Workflowはありません。
+
+
+## 2026-12-11 JST の最終設定・検証記録
+
+- GitHub Settings画面で従来型Branch protection rulesを確認し、既存ルールがないことを確認しました。Rulesetsとの重複・競合はありません。
+- `Protect main`（Ruleset ID `28858087`）はActiveでdefault branch `main` を対象とします。PR必須とstatus checks必須設定は維持されています。bypassは個別のUser `Yuu503` のみで、モードは `Always allow` です。role、team、appなど他のbypass actorはありません。
+- status checksはRuleset上で必須設定が有効です。既存設定のとおりrequired check名の一覧は空（strict）です。PR品質ゲートのWorkflowは変更しておらず、変更を含むPRはマージ前build/testを通過し、既存のmain後deployも成功しました。
+- `Main Branch Safety`（Ruleset ID `29203568`）はActiveでdefault branch `main` を対象とします。bypass actorは空で、branch deletion禁止とnon-fast-forward（force push）禁止だけを適用します。したがって `Yuu503` を含む全主体に例外はありません。
+- `Yuu503` の個別User bypassにより、認証主体 `Yuu503` は一般文書をmainへ直接pushできます。設定で可能なことを確認し、不要なテストcommitは行っていません。
+- bypassはPR-policy全体に対するもので、GitHub設定ではファイル種別を区別しません。従ってYuu503のDocusaurus・実行コード・Workflowの直接pushを技術的に拒否する仕組みではありません。これらと混在変更は本WorkflowおよびAGENTS.mdに従って必ずPR経由で扱います。path単位の強制と検知Workflowは追加しません（合意済み）。
+- 既存Workflowは変更していません。このRepositoryにはActivity Log自動更新Workflowはありません。
