@@ -7,8 +7,8 @@ description: Ateliers のリポジトリで NuGet パッケージを利用・管
 # NuGet パッケージ配布基盤の利用ガイド
 
 > 作成日: 2026-12-01
-> 更新日: 2026-12-01
-> 作成者: Codex
+> 更新日: 2026-12-13
+> 作成者: Codex、リブラ（Claude Duet）
 
 ## 対象読者
 
@@ -16,50 +16,56 @@ Ateliers のリポジトリで共通 NuGet パッケージを使う開発者と 
 
 ## 提供状況
 
-正式版の配布基盤はまだ構築されていません。正式なフィード URL、利用者向けの登録・認証方法、公開・更新・削除の窓口は未確定です。このページは正式版の接続先や操作手順を告知するものではありません。確定前に推測した URL や手順を設定へ追加しないでください。
+正式版の配布基盤は 2026-12-13 から稼働しています。Ateliers-Dev のパッケージ（`Ateliers.` で始まる ID）のプレリリース版を、Cloudflare R2 上の NuGet v3 フィードから匿名で取得できます。正式版は nuget.org へ出す方針で、まだ公開を始めていません。
 
-PoC では、Sleet で登録したパッケージを NuGet v3 フィードから匿名の `dotnet restore` で取得できることを確認しました。PoC のフィードとパッケージは検証専用であり、正式な共有先として利用しないでください。
+フィードの URL は積極的には公開していません。使う場合は、Ateliers-Dev の保守担当から個別に受け取ってください。推測した URL を設定へ追加しないでください。
 
 ## フィードの登録とパッケージ取得
 
-正式版の案内が公開されたら、そのページに記載された URL と設定方法を対象リポジトリへ登録します。以下は設定箇所の形を示す例です。山括弧内を含む値はプレースホルダーで、実際の接続先ではありません。
+ソリューションの直下に `nuget.config` を置き、Package Source Mapping で `Ateliers.` で始まる ID だけをこのフィードから取るようにします。`<フィードの URL>` は個別に受け取った URL（末尾の `/` まで含む）に置き換えます。
 
 ```xml
-<!-- NuGet.config の例。正式版の URL が決まるまで追加しない -->
+<?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <packageSources>
-    <add key="Ateliers" value="正式版の案内で置き換える" />
+    <clear />
+    <add key="nuget.org" value="https://api.nuget.org/v3/index.json" protocolVersion="3" />
+    <add key="ateliers" value="<フィードの URL>ateliers/index.json" />
   </packageSources>
+  <packageSourceMapping>
+    <packageSource key="ateliers">
+      <package pattern="Ateliers.*" />
+    </packageSource>
+    <packageSource key="nuget.org">
+      <package pattern="*" />
+    </packageSource>
+  </packageSourceMapping>
 </configuration>
 ```
 
-フィードを登録後、正式版の案内でパッケージ ID と版を確認し、環境変数 `PACKAGE_ID` と `PACKAGE_VERSION` に設定して実行します。
+- 読み取りに認証は要りません。認証値をリポジトリや設定ファイルへ書く必要もありません。
+- 版は `-preview.<番号>` のようなプレリリース版です。参照例: `<PackageReference Include="Ateliers.Core" Version="0.3.0-preview.*" />`
+- 設定の原本と、Atelier Yuu のフィードを併用する場合の書き方は[利用側の nuget.config](https://github.com/Ateliers-Dev/ateliers-nuget-feed/blob/main/docs/consumer-nuget-config.md)にあります。
 
-```sh
-dotnet add package "$PACKAGE_ID" --version "$PACKAGE_VERSION"
-dotnet restore
-```
-
-レビューでは依存関係ファイルの変更を確認し、再現可能なビルドに必要な版を明示します。正式版の利用条件や認証が案内された場合は、その条件に従ってください。認証値をリポジトリ、通常の設定ファイル、コマンド履歴へ書き込まないでください。
+設定後は通常どおり `dotnet add package` と `dotnet restore` で取得します。再現できるビルドが必要な場合は、ワイルドカードではなく版を明示してください。
 
 ## 公開・更新・削除
 
-正式版の公開窓口、権限、承認フロー、版付け規則はまだ決まっていません。したがって、現時点で利用者向けの公開コマンドや CI 設定を追加しないでください。正式手順は、基盤の運用担当者が公開した後にのみ使用します。
+公開と削除は、保守担当が [Ateliers-Dev/ateliers-nuget-feed](https://github.com/Ateliers-Dev/ateliers-nuget-feed) の workflow で行います。利用リポジトリに公開用の資格情報や CI 設定を追加しないでください。
 
-確定後は次の利用者側の責務に従います。
+- **公開:** パッケージのリポジトリ、ブランチかタグ、プロジェクトを保守担当へ伝えて依頼します。公開時に匿名で取得できることまで確かめます。
+- **更新:** 公開済みの版は上書きしません。直す場合は新しい版で公開します。
+- **削除:** ID とバージョンを1つずつ指定して削除します。削除すると、その版を参照しているリポジトリは restore できなくなります。利用者端末のパッケージキャッシュにはコピーが残る場合があります。
 
-- **公開:** 承認されたパッケージ所有者が案内された窓口から公開を依頼または実行します。一般の利用リポジトリへ公開資格情報を置きません。
-- **更新:** 公開済み版を上書きせず、新しい版を公開する運用かどうかを正式な版付け規則で確認します。PoC だけでは正式な版付け規則は定まりません。
-- **削除:** 対象 ID・版、利用中のリポジトリ、移行先を確認し、正式な削除権限と手順が定まるまで削除しません。削除後も利用者端末のパッケージキャッシュにコピーが残る場合があります。
+手順の詳細は[運用手順](https://github.com/Ateliers-Dev/ateliers-nuget-feed/blob/main/docs/operations.md)を参照してください。
 
-## 確認済み事項と未確定事項
+## 現在の状態
 
 | 項目 | 状態 |
 | --- | --- |
-| フィードからの匿名復元 | PoC で確認済み。正式版の接続先・提供条件は未確定 |
-| NuGet パッケージとしての参照 | `PackageReference` と `dotnet restore` が利用者側の通常の利用方法 |
-| 正式版のフィード URL | 未確定 |
-| 認証・リポジトリごとの接続設定 | 未確定 |
-| 公開・更新・削除の窓口、権限、承認、版付け規則 | 未確定 |
-
-正式版の利用条件が決まり次第、このガイドへ利用者が行う操作だけを追記します。
+| フィードからの匿名取得 | 正式版で利用可能（2026-12-13 に Smoke test で確認） |
+| フィードの URL | 個別に案内 |
+| 読み取りの認証 | 不要 |
+| 公開・削除の窓口 | 保守担当が ateliers-nuget-feed の workflow で実行 |
+| 版の規則 | 公開済みの版は上書きしない。R2 はプレリリース版 |
+| nuget.org への正式版の公開 | 準備のみ。開始時期は未定 |
