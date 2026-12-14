@@ -41,8 +41,11 @@ Ateliers と Atelier Yuu のサイトデザインに生じた世代差を縮め�
 ## 検証
 
 - `node node_modules/typescript/bin/tsc --noEmit`: 成功。
-- Windows ローカルの Docusaurus production build は完了できなかった。`@swc/html` のネイティブバインディングが、実行環境から安全な SWC キャッシュディレクトリへアクセスできず読み込みに失敗する。`npm ci --ignore-scripts` 後の Docusaurus 直接実行でも同じ制約を確認した。ソース変更に対する build、content separation、production route smoke test の合否は GitHub Actions PR run で確認する。
-- レスポンシブ・両テーマ・代表文書ページ・ブランド素材の視覚確認と公開後の反映確認は、PR CI と公開 deployment 完了後に追記する。
+- Windows ローカルの Docusaurus production build は完了できなかった。`@swc/html` のネイティブバインディングが、実行環境から安全な SWC キャッシュディレクトリへアクセスできず読み込みに失敗する。`npm ci --ignore-scripts` 後の Docusaurus 直接実行でも同じ制約を確認した。
+- PR #14 の GitHub Actions run #76（run ID `49288948611`）では、依存関係の導入、Docusaurus build、コンテンツ分離検証、代表ルートの production smoke test がすべて成功した。
+- PR #14 は squash merge 済み。main push run ID `49289297752` の build と deploy が成功し、公開サイト `https://ateliers.dev/` への反映を確認した。
+- 公開サイトでトップページのライト／ダーク表示と、代表文書 `/docs/about/overview/` のライト／ダーク表示を目視確認した。Ateliers ブランドカード、ヘッダー、本文、サイドバー、ホームカード、ナビゲーションと対象URLが表示される。
+- モバイル向けCSSには、幅996px以下の2列カードと、幅640px以下の縦積みヒーロー・カード余白調整を定義した。今回のブラウザー操作環境では viewport emulation を利用できず、モバイル幅での実画面表示は目視確認できていない。モバイル幅の最終目視確認は未確認事項として残す。
 
 ## 今後の改善候補
 
