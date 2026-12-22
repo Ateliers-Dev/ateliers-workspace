@@ -5,8 +5,8 @@ unlisted: true
 # docs フォルダ
 
 > 作成日: 2026-11-18
-> 更新日: 2026-12-14
-> 作成者: Codex
+> 更新日: 2026-12-22
+> 作成者: Codex, Claude Code
 
 このフォルダは、サイトの開発・設計・実装・運用を支える内部文書と配置案内を保管します。Docusaurus の docs plugin は `content/` を入力元とし、このフォルダをサイト生成に使用しません。
 
@@ -17,8 +17,6 @@ unlisted: true
 - [About の配置案内](about/README.md)
 - [Development Guidelines の配置案内](development-guidelines/README.md)
 - [Design の配置案内](design/README.md)
-- [Docusaurus Tutorial Basics の配置案内](tutorial-basics/README.md)
-- [Docusaurus Tutorial Extras の配置案内](tutorial-extras/README.md)
 
 ## 運用
 
