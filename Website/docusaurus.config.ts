@@ -120,6 +120,12 @@ const config: Config = {
           position: 'left',
         },
         {
+          type: 'docSidebar',
+          sidebarId: 'productsSidebar',
+          label: 'Products',
+          position: 'left',
+        },
+        {
           href: 'https://github.com/Ateliers-Dev',
           label: 'GitHub',
           position: 'right',

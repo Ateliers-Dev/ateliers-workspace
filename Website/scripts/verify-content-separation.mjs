@@ -43,6 +43,7 @@ function routeExists(route) {
 const websiteRoutes = [
   'docs/about/overview',
   'docs/development-guidelines/website-management',
+  'docs/products/folio-roundtable',
   'docs/intro',
 ];
 for (const route of websiteRoutes) {
