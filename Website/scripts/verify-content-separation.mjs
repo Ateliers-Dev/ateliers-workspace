@@ -43,6 +43,7 @@ function routeExists(route) {
 const websiteRoutes = [
   'docs/about/overview',
   'docs/development-guidelines/website-management',
+  'docs/products/folio-roundtable',
 ];
 for (const route of websiteRoutes) {
   if (!routeExists(route)) throw new Error(`An existing Website-owned page is missing: /${route}`);

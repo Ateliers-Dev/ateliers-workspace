@@ -16,6 +16,7 @@ unlisted: true
 - [Web 公開コンテンツ](../content/)：Docusaurus が公開ページとして処理する Markdown / MDX。
 - [About の配置案内](about/README.md)
 - [Development Guidelines の配置案内](development-guidelines/README.md)
+- [Products の配置案内](products/README.md)
 - [Design の配置案内](design/README.md)
 
 ## 運用

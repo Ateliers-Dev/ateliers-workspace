@@ -37,6 +37,13 @@ const destinations: Destination[] = [
     label: 'サイト運営方針を読む',
     icon: <><path d="M9 3h6m-5 0v6L5.5 20h13L14 9V3M8 15h8m-9.2 2h10.4"/></>,
   },
+  {
+    title: 'Products',
+    description: 'Ateliers-Dev が開発している製品を、開発段階と利用上の制約とあわせて紹介します。',
+    to: '/docs/products',
+    label: '製品を見る',
+    icon: <><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></>,
+  },
 ];
 
 function CategoryIcon({children}: {children: ReactNode}): ReactNode {
